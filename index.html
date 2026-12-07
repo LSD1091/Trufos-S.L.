@@ -237,6 +237,7 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
 <div class="page active" id="page-dashboard">
   <div class="topbar"><div><div class="page-title">Dashboard</div><div class="page-sub">Resumen de tu propiedad</div><div class="current-piso-name" style="font-size:12px;color:var(--accent);margin-top:2px;font-weight:600"></div></div><button class="btn btn-secondary" onclick="showPage('configurar')">⚙️ Configurar</button></div>
   <div class="sync-bar"><div class="sync-dot" id="syncDot"></div><span id="syncMsg">—</span><button class="btn btn-secondary btn-sm" id="btnRefresh" style="margin-left:auto" onclick="loadAllData()">🔄 Actualizar</button></div>
+  <div id="botonesDashboard" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px"></div>
   <div class="stats-row" id="dashboardStats"></div>
   <div class="cards-grid-habs" id="dashboardHabs"></div>
 </div>
@@ -284,7 +285,7 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
 </div>
 <div class="page" id="page-gastos">
   <div class="topbar"><div><div class="page-title">⚡ Facturas</div><div class="page-sub">Suministros y prorrateo</div><div class="current-piso-name" style="font-size:12px;color:var(--accent);margin-top:2px;font-weight:600"></div></div>
-    <div class="topbar-actions"><button class="btn btn-secondary" onclick="crearCobrosAlquiler()">🏠 Cobros alquiler</button><button class="btn btn-secondary" onclick="crearCobrosProrateados()">⚡ Cobros suministros</button><button class="btn btn-secondary" onclick="crearGastoTerminoFijo()">🌡️ Término fijo ACS</button><button class="btn btn-primary" onclick="openModalGasto()">+ Nueva factura</button></div>
+    <div class="topbar-actions"><button class="btn btn-secondary" onclick="crearCobrosAlquiler()">🏠 Cobros alquiler</button><button class="btn btn-secondary" onclick="crearCobrosProrateados()">⚡ Cobros suministros</button><span id="botonesFacturas" style="display:contents"></span><button class="btn btn-primary" onclick="openModalGasto()">+ Nueva factura</button></div>
   </div>
   <div class="gastos-tabs"><button class="gastos-tab active" onclick="switchGastosTab('pendientes',this)">📋 Pendientes</button><button class="gastos-tab" onclick="switchGastosTab('historico',this)">🗂 Histórico</button><button class="gastos-tab" onclick="switchGastosTab('grafico',this)">📊 Estado suministros</button></div>
   <div id="gastosStats" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px"></div>
@@ -316,7 +317,7 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
 </div>
 <div class="page" id="page-configurar">
   <div class="topbar"><div><div class="page-title">⚙️ Configurar</div><div class="page-sub">Configuración general</div></div></div>
-  <div class="cfg-tabs"><button class="cfg-tab active" onclick="switchCfgTab('inmuebles',this)">🏠 Inmuebles</button><button class="cfg-tab" onclick="switchCfgTab('suministros',this)">⚡ Suministros</button><button class="cfg-tab" onclick="switchCfgTab('reparto',this)">📊 Reparto facturas</button><button class="cfg-tab" onclick="switchCfgTab('cuenta',this)">🏢 Mi empresa</button><button class="cfg-tab" onclick="switchCfgTab('estilo',this)">🎨 Estilo</button><button class="cfg-tab" onclick="switchCfgTab('readme',this)">📖 READ ME</button></div>
+  <div class="cfg-tabs"><button class="cfg-tab active" onclick="switchCfgTab('inmuebles',this)">🏠 Inmuebles</button><button class="cfg-tab" onclick="switchCfgTab('suministros',this)">⚡ Suministros</button><button class="cfg-tab" onclick="switchCfgTab('reparto',this)">📊 Reparto facturas</button><button class="cfg-tab" onclick="switchCfgTab('cuenta',this)">🏢 Mi empresa</button><button class="cfg-tab" onclick="switchCfgTab('botones',this)">⚡ Botones rápidos</button><button class="cfg-tab" onclick="switchCfgTab('pestanas',this)">👁 Pestañas</button><button class="cfg-tab" onclick="switchCfgTab('estilo',this)">🎨 Estilo</button><button class="cfg-tab" onclick="switchCfgTab('readme',this)">📖 READ ME</button></div>
   <div class="cfg-panel active" id="cfgpanel-inmuebles">
     <div class="cfg-header"><div><div style="font-family:var(--font-title);font-weight:700;font-size:16px">Inmuebles</div><div class="text-sm text-muted">Gestiona tus propiedades</div></div><button class="btn btn-primary cfg-btn" onclick="openModalNuevoPiso()">+ Nuevo inmueble</button></div>
     <div id="pisosGrid"></div>
@@ -335,17 +336,6 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
           <button class="btn btn-primary" onclick="saveEmpresa()">Guardar</button>
         </div>
         <div class="text-sm text-muted" style="margin-top:8px">Este nombre aparece en el sidebar y sustituye a "Gestión Pisos".</div>
-      </div>
-    </div>
-    <div class="card" style="max-width:440px;margin-top:16px">
-      <div style="font-family:var(--font-title);font-weight:700;font-size:14px;margin-bottom:10px">🌡️ Término fijo Agua Caliente</div>
-      <div class="text-sm text-muted" style="margin-bottom:12px">Importe fijo mensual de ACS (Agua Caliente Sanitaria) que se genera como gasto pendiente de prorrateo para todos los inquilinos activos.</div>
-      <div class="form-group" style="margin-bottom:0">
-        <label>Importe mensual (€)</label>
-        <div style="display:flex;gap:10px;margin-top:6px">
-          <input type="number" id="cfgTerminoFijoInput" step="0.01" placeholder="0.00" style="flex:1">
-          <button class="btn btn-primary" onclick="saveTerminoFijo()">Guardar</button>
-        </div>
       </div>
     </div>
     <div style="margin-top:20px;max-width:440px">
@@ -374,6 +364,16 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
         <button class="btn btn-primary" onclick="guardarReparto()">Guardar porcentajes</button>
       </div>
     </div>
+  </div>
+  <!-- PANEL BOTONES RÁPIDOS -->
+  <div class="cfg-panel" id="cfgpanel-botones">
+    <div class="cfg-header"><div><div style="font-family:var(--font-title);font-weight:700;font-size:16px">⚡ Botones rápidos</div><div class="text-sm text-muted">Atajos de un clic para facturas, cobros o movimientos que se repiten</div></div><button class="btn btn-primary cfg-btn" onclick="openModalBoton()">+ Nuevo botón</button></div>
+    <div id="botonesLista" style="max-width:640px"></div>
+  </div>
+  <!-- PANEL PESTAÑAS -->
+  <div class="cfg-panel" id="cfgpanel-pestanas">
+    <div class="cfg-header"><div><div style="font-family:var(--font-title);font-weight:700;font-size:16px">👁 Pestañas visibles</div><div class="text-sm text-muted">Oculta las secciones que no uses. Es una preferencia de tu usuario; no borra ningún dato.</div></div></div>
+    <div class="card" style="max-width:440px"><div id="pestanasLista"></div></div>
   </div>
   <!-- PANEL ESTILO -->
   <div class="cfg-panel" id="cfgpanel-estilo">
@@ -712,7 +712,7 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
 
 <div class="modal-overlay" id="modalHab"><div class="modal">
   <div class="modal-title" id="modalHabTitle">Nueva habitacion</div>
-  <div class="form-row"><div class="form-group"><label>Nombre / ID</label><input id="habNombre" placeholder="Habitacion 1, Suite..."></div><div class="form-group"><label>Estado</label><select id="habEstado"><option value="libre">Libre</option><option value="ocupada">Ocupada</option><option value="reservada">Reservada</option><option value="mantenimiento">Mantenimiento</option></select></div></div>
+  <div class="form-row"><div class="form-group"><label>Nombre / ID</label><input id="habNombre" placeholder="Habitacion 1, Suite..."></div><div class="form-group"><label title="Pasa a ocupada o libre según contratos e inquilinos; mantenimiento se respeta">Estado (automático)</label><select id="habEstado"><option value="libre">Libre</option><option value="ocupada">Ocupada</option><option value="reservada">Reservada</option><option value="mantenimiento">Mantenimiento</option></select></div></div>
   <div class="form-row"><div class="form-group"><label>Precio mensual (EUR)</label><input type="number" id="habPrecio"></div><div class="form-group"><label>Fianza (EUR)</label><input type="number" id="habFianza"></div></div>
   <div class="form-group"><label>Metros2</label><input type="number" id="habMetros"></div>
   <div class="form-group"><label>Equipamiento (separado por comas)</label><input id="habEquipamiento" placeholder="Cama, escritorio, armario..."></div>
@@ -726,7 +726,7 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
   <div class="form-row"><div class="form-group"><label>Nombre completo</label><input id="inqNombre"></div><div class="form-group"><label>DNI / NIE</label><input id="inqDni" placeholder="12345678A"></div></div>
   <div class="form-row"><div class="form-group"><label>Telefono</label><input type="tel" id="inqTelefono"></div><div class="form-group"><label>Email</label><input type="email" id="inqEmail"></div></div>
   <div class="form-row"><div class="form-group"><label>Fecha nacimiento</label><input type="date" id="inqNacimiento"></div><div class="form-group"><label>Nacionalidad</label><input id="inqNacionalidad" placeholder="Espanola"></div></div>
-  <div class="form-row"><div class="form-group"><label>Habitacion</label><select id="inqHabitacion"><option value="">-- Sin asignar --</option></select></div><div class="form-group"><label>Estado</label><select id="inqEstado"><option value="activo">Activo</option><option value="pasado">Pasado</option><option value="moroso">Moroso</option></select></div></div>
+  <div class="form-row"><div class="form-group"><label>Habitacion</label><select id="inqHabitacion"><option value="">-- Sin asignar --</option></select></div><div class="form-group"><label title="Pasa a moroso si tiene cobros impagados y vuelve a activo al saldarlos">Estado (automático)</label><select id="inqEstado"><option value="activo">Activo</option><option value="pasado">Pasado</option><option value="moroso">Moroso</option></select></div></div>
   <div class="form-row"><div class="form-group"><label>Saldo (€)</label><input type="number" id="inqSaldo" step="0.01" placeholder="0.00"><div class="text-sm text-muted" style="margin-top:4px">Importe libre para anotar deuda, depósito u otro saldo</div></div></div>
   <div class="form-group"><label>Notas</label><textarea id="inqNotas"></textarea></div>
   <input type="hidden" id="inqEditId">
@@ -804,6 +804,46 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
 </div></div>
 
 <div class="toast" id="toast"></div>
+
+<!-- MODAL BOTÓN RÁPIDO -->
+<div class="modal-overlay" id="modalBoton"><div class="modal">
+  <div class="modal-title" id="modalBotonTitle">Nuevo botón rápido</div>
+  <div class="form-row">
+    <div class="form-group"><label>Icono</label><input id="btIcono" maxlength="4" placeholder="🌡️" style="font-size:20px;text-align:center"></div>
+    <div class="form-group"><label>Texto del botón</label><input id="btEtiqueta" placeholder="Término fijo ACS"></div>
+  </div>
+  <div class="form-group"><label>Qué hace al pulsarlo</label>
+    <select id="btAccion" onchange="onBotonAccionChange()">
+      <option value="factura_prorrateo">⚡ Crear factura pendiente de prorratear entre inquilinos</option>
+      <option value="factura_propietario">🏠 Crear factura que paga el propietario (va al histórico)</option>
+      <option value="cobro_inquilinos">💸 Crear un cobro a cada habitación ocupada</option>
+      <option value="banco_gasto">🔴 Apuntar un gasto en Banco</option>
+      <option value="banco_ingreso">💚 Apuntar un ingreso en Banco</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <div class="form-group" id="btTipoWrap"><label>Tipo de suministro</label><select id="btTipo"></select></div>
+    <div class="form-group"><label id="btConceptoLabel">Proveedor / concepto</label><input id="btConcepto" placeholder="Término fijo ACS"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label id="btImporteLabel">Importe (€)</label><input type="number" id="btImporte" step="0.01" placeholder="0.00"></div>
+    <div class="form-group"><label>Fecha que se pone</label>
+      <select id="btFecha" onchange="document.getElementById('btDiaWrap').style.display=this.value==='dia'?'':'none'"><option value="hoy">El día que se pulsa</option><option value="dia">Un día fijo del mes</option></select>
+    </div>
+  </div>
+  <div class="form-group" id="btDiaWrap" style="display:none"><label>Día del mes (1-28)</label><input type="number" id="btDia" min="1" max="28" value="1"></div>
+  <div class="form-group"><label>Notas que se añaden</label><input id="btNotas" placeholder="Se completa con el mes, p. ej. «Término fijo ACS 2026-12»"></div>
+  <div class="form-group"><label>Dónde aparece</label>
+    <select id="btUbicacion"><option value="facturas">En Facturas</option><option value="dashboard">En el Dashboard</option><option value="ambos">En los dos</option></select>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;background:var(--surface2);border-radius:8px;padding:12px">
+    <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><input type="checkbox" id="btPreguntar" style="width:auto;accent-color:var(--accent)"> Preguntar el importe cada vez que se pulse</label>
+    <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><input type="checkbox" id="btConfirmar" checked style="width:auto;accent-color:var(--accent)"> Pedir confirmación antes de crear</label>
+    <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><input type="checkbox" id="btUnaVez" checked style="width:auto;accent-color:var(--accent)"> Avisar si ya se usó este mes</label>
+  </div>
+  <input type="hidden" id="btEditId">
+  <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalBoton')">Cancelar</button><button class="btn btn-primary" onclick="saveBoton()">Guardar</button></div>
+</div></div>
 
 <!-- MODAL PROPIETARIO -->
 <div class="modal-overlay" id="modalPropietario"><div class="modal">
@@ -1073,7 +1113,7 @@ async function bootApp(){
   document.getElementById('userEmail').textContent=STATE.user?.email||'';
   STATE.currentPisoId=localStorage.getItem('currentPisoId_'+STATE.user.id)||null;
   // Cargar preferencias de empresa desde Supabase
-  const{data:prefs}=await sb.from('user_prefs').select('empresa,current_piso_id,termino_fijo_acs,ultima_revision_banco,tema').eq('user_id',STATE.user.id).maybeSingle();
+  const{data:prefs}=await sb.from('user_prefs').select('empresa,current_piso_id,termino_fijo_acs,ultima_revision_banco,tema,botones,pestanas_ocultas').eq('user_id',STATE.user.id).maybeSingle();
   if(prefs){
     if(prefs.empresa) STATE.empresa=prefs.empresa;
     if(prefs.current_piso_id && !STATE.currentPisoId) STATE.currentPisoId=prefs.current_piso_id;
@@ -1081,7 +1121,9 @@ async function bootApp(){
     STATE.ultimaRevisionBanco=prefs.ultima_revision_banco||'';
     if(prefs.tema&&TEMAS[prefs.tema]){aplicarTema(prefs.tema);try{localStorage.setItem('tema',prefs.tema);}catch(_){}}
   }
-  applyEmpresaUI();
+  STATE.botones=Array.isArray(prefs?.botones)?prefs.botones:botonesPorDefecto();
+  STATE.pestanasOcultas=Array.isArray(prefs?.pestanas_ocultas)?prefs.pestanas_ocultas:[];
+  applyEmpresaUI();renderBotonesRapidos();aplicarPestanas();
   await loadAllData();
   loading(false);
 }
@@ -1106,7 +1148,54 @@ async function loadAllData(){
     updateSidebarPiso();updatePageSubtitles();
     const active=document.querySelector('.page.active');
     if(active){const r=PAGE_RENDERS[active.id.replace('page-','')];if(r)r();}
+    sincronizarEstados();
   }catch(e){setSyncStatus('err','Error: '+e.message);toast('Error al cargar datos — no se ha cambiado nada','error');console.error(e);}
+}
+// ESTADOS AUTOMÁTICOS
+// Habitación: ocupada si tiene contrato vigente en curso o un inquilino activo/moroso asignado;
+//   reservada si solo tiene un contrato vigente que empieza más adelante; libre si estaba ocupada y ya no hay nada.
+//   "Mantenimiento" y las reservas puestas a mano no se tocan.
+// Inquilino: activo → moroso si tiene cobros impagados; moroso → activo cuando ya no tiene. "Pasado" no se toca.
+function estadoHabCalculado(h){
+  const hoy=hoyLocal();
+  const cts=STATE.contratos.filter(c=>c.habitacion_id===h.id&&c.estado==='vigente');
+  const enCurso=cts.some(c=>(!c.inicio||c.inicio<=hoy)&&(!c.fin||c.fin>=hoy));
+  const conInquilino=STATE.inquilinos.some(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));
+  if(h.estado==='mantenimiento')return h.estado;
+  if(enCurso||conInquilino)return 'ocupada';
+  if(cts.some(c=>c.inicio&&c.inicio>hoy))return h.estado==='libre'?'reservada':h.estado;
+  return h.estado==='ocupada'?'libre':h.estado;
+}
+function estadoInqCalculado(i){
+  const impagos=STATE.cobros.some(c=>c.inquilino_id===i.id&&c.estado==='impagado');
+  if(i.estado==='activo'&&impagos)return 'moroso';
+  if(i.estado==='moroso'&&!impagos)return 'activo';
+  return i.estado;
+}
+let _sincronizando=false;
+async function sincronizarEstados(){
+  if(!STATE.user||_sincronizando)return;
+  _sincronizando=true;const cambios=[];
+  try{
+    // Primero inquilinos (el estado de la habitación depende de ellos)
+    for(const i of STATE.inquilinos){
+      const nuevo=estadoInqCalculado(i);if(nuevo===i.estado)continue;
+      const{data,error}=await sb.from('inquilinos').update({estado:nuevo}).eq('id',i.id).select().single();
+      if(error)throw error;
+      STATE.inquilinos[STATE.inquilinos.findIndex(x=>x.id===i.id)]=data;cambios.push(i.nombre.split(' ')[0]+' → '+nuevo);
+    }
+    for(const h of STATE.habitaciones){
+      const nuevo=estadoHabCalculado(h);if(nuevo===h.estado)continue;
+      const{data,error}=await sb.from('habitaciones').update({estado:nuevo}).eq('id',h.id).select().single();
+      if(error)throw error;
+      STATE.habitaciones[STATE.habitaciones.findIndex(x=>x.id===h.id)]=data;cambios.push(h.nombre+' → '+nuevo);
+    }
+    if(cambios.length){
+      bumpSync();toast('Estados actualizados: '+cambios.join(', '));
+      const active=document.querySelector('.page.active');if(active){const r=PAGE_RENDERS[active.id.replace('page-','')];if(r)r();}
+    }
+  }catch(e){toast('No se pudieron actualizar los estados: '+e.message,'error');}
+  finally{_sincronizando=false;}
 }
 // Tabla de Supabase → [columna de orden, ascendente, filtro extra]
 const TABLAS={
@@ -1188,6 +1277,7 @@ function switchCfgTab(tab,btn){
   btn.classList.add('active');document.getElementById('cfgpanel-'+tab).classList.add('active');
   if(tab==='suministros')renderSuministrosTable();if(tab==='inmuebles')renderPisosGrid();
   if(tab==='estilo')renderTemas();if(tab==='reparto')renderReparto();
+  if(tab==='botones')renderBotonesLista();if(tab==='pestanas')renderPestanasLista();
   if(tab==='cuenta'){const inp=document.getElementById('cfgEmpresaInput');if(inp)inp.value=STATE.empresa||'';const tf=document.getElementById('cfgTerminoFijoInput');if(tf)tf.value=STATE.terminoFijoAcs||'';renderPropietariosTable();}
   // tab==='readme' no necesita render dinámico
 }
@@ -1358,7 +1448,7 @@ function renderPisosGrid(){
   let html='';
   STATE.pisos.forEach(p=>{
     const numHabs=STATE.habitaciones.filter(h=>h.piso_id===p.id).length;
-    const numInqs=STATE.inquilinos.filter(i=>{const h=STATE.habitaciones.find(x=>x.id===i.habitacion_id);return h&&h.piso_id===p.id&&i.estado==='activo';}).length;
+    const numInqs=STATE.inquilinos.filter(i=>{const h=STATE.habitaciones.find(x=>x.id===i.habitacion_id);return h&&h.piso_id===p.id&&(i.estado==='activo'||i.estado==='moroso');}).length;
     const isActive=STATE.currentPisoId===p.id;
     const borde=isActive?'border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)':'';
     html+=`<div class="card" style="margin-bottom:14px;${borde}">
@@ -1444,7 +1534,7 @@ function renderHabs(){
   if(habFilter!=='todas')habs=habs.filter(h=>h.estado===habFilter);
   const grid=document.getElementById('habsGrid');
   if(!habs.length){grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🏠</div><div class="empty-title">No hay habitaciones</div></div>`;return;}
-  grid.innerHTML=habs.map(h=>{const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&i.estado==='activo');return `<div class="card" style="display:flex;flex-direction:column"><div class="card-header"><div><div class="card-title">${esc(h.nombre)}</div>${h.metros?`<div class="text-sm text-muted">${h.metros} m2</div>`:''}</div><div class="card-actions"><button class="btn btn-secondary btn-sm btn-icon" onclick="openModalHab('${h.id}')">✏️</button><button class="btn btn-danger btn-sm btn-icon" onclick="deleteHab('${h.id}')">🗑</button></div></div><div style="margin-bottom:10px"><span class="badge badge-${h.estado}">● ${cap(h.estado)}</span></div><div class="room-detail-row"><span class="room-detail-label">Precio</span><span class="room-detail-value text-green">€${h.precio}/mes</span></div><div class="room-detail-row"><span class="room-detail-label">Fianza</span><span class="room-detail-value">€${h.fianza}</span></div>${inq?`<div class="room-detail-row"><span class="room-detail-label">Inquilino</span><span class="room-detail-value">👤 ${esc(inq.nombre)}</span></div>`:''}<div style="flex:1"></div>${h.equipamiento?.length?`<div class="equip-tags" style="margin-top:9px">${h.equipamiento.map(e=>`<span class="equip-tag">${esc(e)}</span>`).join('')}</div>`:''} ${h.notas?`<div class="text-sm text-muted" style="margin-top:8px">${esc(h.notas)}</div>`:''}</div>`;}).join('');
+  grid.innerHTML=habs.map(h=>{const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));return `<div class="card" style="display:flex;flex-direction:column"><div class="card-header"><div><div class="card-title">${esc(h.nombre)}</div>${h.metros?`<div class="text-sm text-muted">${h.metros} m2</div>`:''}</div><div class="card-actions"><button class="btn btn-secondary btn-sm btn-icon" onclick="openModalHab('${h.id}')">✏️</button><button class="btn btn-danger btn-sm btn-icon" onclick="deleteHab('${h.id}')">🗑</button></div></div><div style="margin-bottom:10px"><span class="badge badge-${h.estado}">● ${cap(h.estado)}</span></div><div class="room-detail-row"><span class="room-detail-label">Precio</span><span class="room-detail-value text-green">€${h.precio}/mes</span></div><div class="room-detail-row"><span class="room-detail-label">Fianza</span><span class="room-detail-value">€${h.fianza}</span></div>${inq?`<div class="room-detail-row"><span class="room-detail-label">Inquilino</span><span class="room-detail-value">👤 ${esc(inq.nombre)}</span></div>`:''}<div style="flex:1"></div>${h.equipamiento?.length?`<div class="equip-tags" style="margin-top:9px">${h.equipamiento.map(e=>`<span class="equip-tag">${esc(e)}</span>`).join('')}</div>`:''} ${h.notas?`<div class="text-sm text-muted" style="margin-top:8px">${esc(h.notas)}</div>`:''}</div>`;}).join('');
 }
 
 // INQUILINOS
@@ -1463,12 +1553,12 @@ async function saveInquilino(){
   const nombre=v('inqNombre').trim();if(!nombre){toast('Nombre obligatorio','error');return;}
   const payload={nombre,dni:v('inqDni'),telefono:v('inqTelefono'),email:v('inqEmail'),nacimiento:v('inqNacimiento')||null,nacionalidad:v('inqNacionalidad'),habitacion_id:v('inqHabitacion')||null,estado:v('inqEstado'),notas:v('inqNotas'),saldo:parseFloat(v('inqSaldo'))||0};
   const eid=v('inqEditId');
-  try{const row=await dbSave('inquilinos',payload,eid||null);if(eid){const i=STATE.inquilinos.findIndex(x=>x.id===eid);STATE.inquilinos[i]=row;toast('Actualizado');}else{STATE.inquilinos.push(row);toast('Inquilino annnadido');}closeModal('modalInquilino');renderInquilinos();}
+  try{const row=await dbSave('inquilinos',payload,eid||null);if(eid){const i=STATE.inquilinos.findIndex(x=>x.id===eid);STATE.inquilinos[i]=row;toast('Actualizado');}else{STATE.inquilinos.push(row);toast('Inquilino annnadido');}closeModal('modalInquilino');renderInquilinos();sincronizarEstados();}
   catch(e){toast(e.message,'error');}
 }
 async function deleteInquilino(id){
   if(!confirm('¿Eliminar?'))return;
-  try{await dbDelete('inquilinos',id);STATE.inquilinos=STATE.inquilinos.filter(i=>i.id!==id);renderInquilinos();toast('Eliminado');}
+  try{await dbDelete('inquilinos',id);STATE.inquilinos=STATE.inquilinos.filter(i=>i.id!==id);renderInquilinos();toast('Eliminado');sincronizarEstados();}
   catch(e){toast(e.message,'error');}
 }
 function renderInquilinos(){
@@ -1632,13 +1722,13 @@ async function saveContrato(){
       }
       _ctDocFiles=[];
     }
-    bumpSync();closeModal('modalContrato');renderContratos();
+    bumpSync();closeModal('modalContrato');renderContratos();sincronizarEstados();
     toast(eid?'Actualizado':'Contrato creado');
   }catch(e){toast(e.message,'error');}
 }
 async function deleteContrato(id){
   if(!confirm('¿Eliminar este contrato? Sus documentos adjuntos se conservan.'))return;
-  try{await dbDelete('contratos',id);STATE.contratos=STATE.contratos.filter(c=>c.id!==id);renderContratos();toast('Eliminado');}
+  try{await dbDelete('contratos',id);STATE.contratos=STATE.contratos.filter(c=>c.id!==id);renderContratos();toast('Eliminado');sincronizarEstados();}
   catch(e){toast(e.message,'error');}
 }
 function renderContratos(){
@@ -1665,7 +1755,7 @@ function autocompletarDesdeInquilino(selInqId, selHabId){
 function autocompletarDesdeHabitacion(selHabId, selInqId){
   const habId=document.getElementById(selHabId)?.value;if(!habId)return;
   let inqId=null;
-  const inq=STATE.inquilinos.find(i=>i.habitacion_id===habId&&i.estado==='activo');
+  const inq=STATE.inquilinos.find(i=>i.habitacion_id===habId&&(i.estado==='activo'||i.estado==='moroso'));
   if(inq){inqId=inq.id;}
   else{const ct=STATE.contratos.find(c=>c.habitacion_id===habId&&c.estado==='vigente');if(ct)inqId=ct.inquilino_id;}
   if(inqId){const sel=document.getElementById(selInqId);if(sel&&sel.querySelector(`option[value="${inqId}"]`))sel.value=inqId;}
@@ -1707,7 +1797,7 @@ async function saveCobro(){
     else STATE.cobros.unshift(row);
     await sincronizarBancoCobro(prevCobro,row);
     toast(eid?'Actualizado':'Cobro registrado');
-    closeModal('modalCobro');renderCobros();
+    closeModal('modalCobro');renderCobros();sincronizarEstados();
   }
   catch(e){toast(e.message,'error');}
 }
@@ -1741,7 +1831,7 @@ async function deleteCobro(id){
   try{
     await dbDelete('cobros',id);STATE.cobros=STATE.cobros.filter(c=>c.id!==id);
     if(cb?.estado==='pagado')await borrarApunteBancoPorOrigen(id);
-    renderCobros();toast('Eliminado');
+    renderCobros();toast('Eliminado');sincronizarEstados();
   }
   catch(e){toast(e.message,'error');}
 }
@@ -1752,7 +1842,7 @@ async function marcarPagado(id){
     if(error)throw error;
     const i=STATE.cobros.findIndex(x=>x.id===id);STATE.cobros[i]=data;
     await sincronizarBancoCobro(prev,data);
-    bumpSync();renderCobros();toast('Marcado como pagado');
+    bumpSync();renderCobros();toast('Marcado como pagado');sincronizarEstados();
   }catch(e){toast(e.message,'error');}
 }
 function renderCobros(){
@@ -2073,35 +2163,175 @@ function renderGantt(){
 }
 function renderGastos(){renderGastosStats();renderGastosFilters();if(gastosActiveTab==='pendientes')renderGastosTabla();else if(gastosActiveTab==='historico')renderHistorico();else if(gastosActiveTab==='grafico')renderGantt();}
 
-// T2: Término fijo Agua Caliente
-async function saveTerminoFijo(){
-  const inp=document.getElementById('cfgTerminoFijoInput');if(!inp)return;
-  const val=parseFloat(inp.value)||0;
+// BOTONES RÁPIDOS (configurables en Configuración > Botones rápidos; sustituyen al antiguo "Término fijo ACS")
+const ACCIONES_BOTON={
+  factura_prorrateo:'Factura a prorratear', factura_propietario:'Factura del propietario',
+  cobro_inquilinos:'Cobro a cada habitación', banco_gasto:'Gasto en Banco', banco_ingreso:'Ingreso en Banco'
+};
+// Si el usuario aún no tiene botones guardados, se ofrece el de ACS con el importe que tenía configurado
+function botonesPorDefecto(){
+  return [{id:'acs',icono:'🌡️',etiqueta:'Término fijo ACS',accion:'factura_prorrateo',tipo:'Agua',concepto:'Término fijo ACS',importe:STATE.terminoFijoAcs||0,fecha:'hoy',dia:1,notas:'Término fijo ACS',ubicacion:'facturas',preguntar:!STATE.terminoFijoAcs,confirmar:true,unaVez:true}];
+}
+function renderBotonesRapidos(){
+  const lista=STATE.botones||[];
+  const html=ub=>lista.filter(b=>b.ubicacion===ub||b.ubicacion==='ambos').map(b=>`<button class="btn btn-secondary" onclick="usarBoton('${b.id}')">${esc(b.icono||'⚡')} ${esc(b.etiqueta)}</button>`).join('');
+  const f=document.getElementById('botonesFacturas');if(f)f.innerHTML=html('facturas');
+  const d=document.getElementById('botonesDashboard');if(d){d.innerHTML=html('dashboard');d.style.display=d.innerHTML?'flex':'none';}
+}
+function renderBotonesLista(){
+  const el=document.getElementById('botonesLista');if(!el)return;
+  const lista=STATE.botones||[];
+  if(!lista.length){el.innerHTML='<div class="empty"><div class="empty-icon">⚡</div><div class="empty-title">Sin botones</div><p>Pulsa «+ Nuevo botón» para crear el primero</p></div>';return;}
+  el.innerHTML=lista.map((b,i)=>`<div class="card" style="margin-bottom:10px;display:flex;align-items:center;gap:12px;padding:12px 14px">
+    <div style="font-size:22px">${esc(b.icono||'⚡')}</div>
+    <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(b.etiqueta)}</div>
+      <div class="text-sm text-muted">${ACCIONES_BOTON[b.accion]||b.accion} · ${b.preguntar?'importe a elegir':'€'+fmt(b.importe)} · ${b.ubicacion==='ambos'?'Facturas y Dashboard':b.ubicacion==='dashboard'?'Dashboard':'Facturas'}${b.ultimoUso?' · usado '+esc(b.ultimoUso):''}</div></div>
+    <div class="flex gap-2">
+      <button class="btn btn-secondary btn-sm btn-icon" title="Subir" onclick="moverBoton(${i},-1)" ${i===0?'disabled':''}>↑</button>
+      <button class="btn btn-secondary btn-sm btn-icon" title="Bajar" onclick="moverBoton(${i},1)" ${i===lista.length-1?'disabled':''}>↓</button>
+      <button class="btn btn-secondary btn-sm" onclick="openModalBoton('${b.id}')">✏️</button>
+      <button class="btn btn-danger btn-sm" onclick="borrarBoton('${b.id}')">🗑</button>
+    </div></div>`).join('');
+}
+function onBotonAccionChange(){
+  const a=v('btAccion');const esFactura=a.startsWith('factura');
+  document.getElementById('btTipoWrap').style.display=esFactura?'':'none';
+  document.getElementById('btConceptoLabel').textContent=esFactura?'Proveedor':'Concepto';
+  document.getElementById('btImporteLabel').textContent=a==='cobro_inquilinos'?'Importe por habitación (€)':'Importe (€)';
+}
+function openModalBoton(id=null){
+  const sel=document.getElementById('btTipo');
+  sel.innerHTML=STATE.tiposSupl.map(s=>`<option value="${esc(s.nombre)}">${esc(s.icono)} ${esc(s.nombre)}</option>`).join('');
+  const b=id?(STATE.botones||[]).find(x=>x.id===id):null;
+  document.getElementById('modalBotonTitle').textContent=b?'Editar botón':'Nuevo botón rápido';
+  document.getElementById('btIcono').value=b?.icono||'⚡';
+  document.getElementById('btEtiqueta').value=b?.etiqueta||'';
+  document.getElementById('btAccion').value=b?.accion||'factura_prorrateo';
+  if(b?.tipo)sel.value=b.tipo;
+  document.getElementById('btConcepto').value=b?.concepto||'';
+  document.getElementById('btImporte').value=b?.importe||'';
+  document.getElementById('btFecha').value=b?.fecha||'hoy';
+  document.getElementById('btDia').value=b?.dia||1;
+  document.getElementById('btDiaWrap').style.display=(b?.fecha==='dia')?'':'none';
+  document.getElementById('btNotas').value=b?.notas||'';
+  document.getElementById('btUbicacion').value=b?.ubicacion||'facturas';
+  document.getElementById('btPreguntar').checked=!!b?.preguntar;
+  document.getElementById('btConfirmar').checked=b?b.confirmar!==false:true;
+  document.getElementById('btUnaVez').checked=b?b.unaVez!==false:true;
+  document.getElementById('btEditId').value=id||'';
+  onBotonAccionChange();openModal('modalBoton');
+}
+async function guardarBotones(lista,msg){
+  const prev=STATE.botones;STATE.botones=lista;
+  const{error}=await sb.from('user_prefs').upsert({user_id:STATE.user.id,botones:lista},{onConflict:'user_id'});
+  if(error){STATE.botones=prev;toast('No se pudo guardar: '+error.message,'error');return false;}
+  bumpSync();renderBotonesRapidos();renderBotonesLista();if(msg)toast(msg);return true;
+}
+async function saveBoton(){
+  const etiqueta=v('btEtiqueta').trim();if(!etiqueta){toast('Pon un texto al botón','error');return;}
+  const preguntar=document.getElementById('btPreguntar').checked;
+  const importe=parseFloat(v('btImporte'))||0;
+  if(!preguntar&&importe<=0){toast('Indica el importe o marca «Preguntar el importe»','error');return;}
+  const accion=v('btAccion');
+  if(accion.startsWith('factura')&&!v('btTipo')){toast('Crea primero un tipo de suministro','error');return;}
+  const eid=v('btEditId');
+  const prev=(STATE.botones||[]).find(x=>x.id===eid);
+  const b={id:eid||('b'+Date.now()),icono:v('btIcono')||'⚡',etiqueta,accion,tipo:v('btTipo'),concepto:v('btConcepto').trim(),importe,
+    fecha:v('btFecha'),dia:Math.min(28,Math.max(1,parseInt(v('btDia'))||1)),notas:v('btNotas').trim(),ubicacion:v('btUbicacion'),
+    preguntar,confirmar:document.getElementById('btConfirmar').checked,unaVez:document.getElementById('btUnaVez').checked,ultimoUso:prev?.ultimoUso||null};
+  const lista=[...(STATE.botones||[])];
+  const i=lista.findIndex(x=>x.id===b.id);if(i>=0)lista[i]=b;else lista.push(b);
+  if(await guardarBotones(lista,eid?'Botón actualizado':'Botón creado'))closeModal('modalBoton');
+}
+async function borrarBoton(id){
+  const b=(STATE.botones||[]).find(x=>x.id===id);if(!b)return;
+  if(!confirm('¿Quitar el botón «'+b.etiqueta+'»? Lo que ya creó no se borra.'))return;
+  await guardarBotones(STATE.botones.filter(x=>x.id!==id),'Botón quitado');
+}
+async function moverBoton(i,dir){
+  const lista=[...STATE.botones];const j=i+dir;if(j<0||j>=lista.length)return;
+  [lista[i],lista[j]]=[lista[j],lista[i]];await guardarBotones(lista);
+}
+async function usarBoton(id){
+  const b=(STATE.botones||[]).find(x=>x.id===id);if(!b)return;
+  const hoy=new Date();const mes=mesLocal(hoy);
+  const fecha=b.fecha==='dia'?mes+'-'+String(b.dia||1).padStart(2,'0'):hoyLocal(hoy);
+  if(b.unaVez&&b.ultimoUso===mes&&!confirm('El botón «'+b.etiqueta+'» ya se usó este mes ('+mes+'). ¿Usarlo otra vez?'))return;
+  let importe=Number(b.importe)||0;
+  if(b.preguntar){
+    const r=prompt('Importe para «'+b.etiqueta+'» (€):',importe?String(importe).replace('.',','):'');
+    if(r===null)return;importe=parseFloat(r.replace(',','.'))||0;
+  }
+  if(importe<=0){toast('El importe debe ser mayor que 0','error');return;}
+  const concepto=b.concepto||b.etiqueta;
+  const notas=(b.notas||b.etiqueta)+' '+mes;
+  let habs=[];
+  if(b.accion==='cobro_inquilinos'){
+    habs=habsPisoActual().filter(h=>STATE.inquilinos.some(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso')));
+    if(!habs.length){toast('No hay habitaciones ocupadas en el inmueble activo','error');return;}
+  }
+  const resumen=b.accion==='cobro_inquilinos'?habs.length+' cobro(s) de €'+fmt(importe)+' ('+concepto+', '+mes+')'
+    :ACCIONES_BOTON[b.accion]+': «'+concepto+'» por €'+fmt(importe)+' con fecha '+fmtD(fecha);
+  if(b.confirmar!==false&&!confirm('Se va a crear:\n'+resumen+'\n\n¿Continuar?'))return;
   try{
-    await sb.from('user_prefs').upsert({user_id:STATE.user.id,termino_fijo_acs:val,empresa:STATE.empresa,current_piso_id:STATE.currentPisoId||null},{onConflict:'user_id'});
-    STATE.terminoFijoAcs=val;bumpSync();toast('Término fijo guardado: €'+fmt(val));
+    if(b.accion==='factura_prorrateo'){
+      const row=await dbSave('gastos',{tipo:b.tipo,fecha_inicio:fecha,fecha_fin:fecha,importe,proveedor:concepto,num_factura:null,pagada:false,notas});
+      STATE.gastos.unshift(row);
+    }else if(b.accion==='factura_propietario'){
+      await archivarGasto({tipo:b.tipo,fecha_inicio:fecha,fecha_fin:fecha,importe,proveedor:concepto,num_factura:null,notas},'No se prorratea');
+    }else if(b.accion==='cobro_inquilinos'){
+      const rows=[];
+      for(const h of habs){
+        const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));
+        if(STATE.cobros.some(c=>c.inquilino_id===inq.id&&c.habitacion_id===h.id&&c.mes===mes&&c.concepto===concepto))continue;
+        rows.push({user_id:STATE.user.id,inquilino_id:inq.id,habitacion_id:h.id,concepto,mes,importe,metodo:'Transferencia',estado:'pendiente',fecha,notas});
+      }
+      if(!rows.length){toast('Ya existen esos cobros para '+mes,'error');return;}
+      const{data,error}=await sb.from('cobros').insert(rows).select();if(error)throw error;
+      STATE.cobros.unshift(...data);
+    }else{
+      await crearApunteBanco({tipo:b.accion==='banco_ingreso'?'ingreso':'gasto',importe,fecha,concepto,notas,origen:'boton',origen_id:null});
+    }
+    bumpSync();toast('Hecho: '+resumen);
+    const lista=STATE.botones.map(x=>x.id===b.id?{...x,ultimoUso:mes}:x);
+    await guardarBotones(lista);
+    const active=document.querySelector('.page.active');if(active){const r=PAGE_RENDERS[active.id.replace('page-','')];if(r)r();}
   }catch(e){toast(e.message,'error');}
 }
-async function crearGastoTerminoFijo(){
-  const imp=STATE.terminoFijoAcs||0;
-  if(!imp){toast('Configura primero el importe en Configuración > Mi empresa','error');return;}
-  const hoy=hoyLocal();
-  const mes=hoy.slice(0,7);
-  if(!confirm(`Crear gasto "Término fijo ACS" por €${fmt(imp)} para ${mes}?`))return;
-  try{
-    const payload={tipo:'Agua',fecha_inicio:hoy,fecha_fin:hoy,importe:imp,proveedor:'Término fijo ACS',num_factura:null,pagada:false,notas:'Generado automáticamente — Término fijo ACS '+mes};
-    const row=await dbSave('gastos',payload);
-    STATE.gastos.unshift(row);renderGastos();
-    toast('Gasto Término fijo ACS creado — pendiente de prorrateo');
-  }catch(e){toast(e.message,'error');}
+
+// PESTAÑAS VISIBLES (Dashboard y Configurar siempre se ven)
+const PESTANAS={habitaciones:'🏠 Habitaciones',inquilinos:'👤 Inquilinos',contratos:'📄 Contratos',cobros:'💸 Cobros',gastos:'⚡ Facturas',banco:'🏦 Banco',estadisticas:'📈 Estadísticas',siniestros:'🚨 Siniestros',datosinteres:'📋 Datos interés',bugs:'🐛 Bugs/mejoras',extractor:'🤖 IA Extractor'};
+function aplicarPestanas(){
+  const ocultas=new Set(STATE.pestanasOcultas||[]);
+  document.querySelectorAll('.nav-item').forEach(n=>{const m=(n.getAttribute('onclick')||'').match(/showPage\('(\w+)'\)/);if(m&&PESTANAS[m[1]])n.style.display=ocultas.has(m[1])?'none':'';});
+  Object.keys(PESTANAS).forEach(p=>{const b=document.getElementById('bn-'+p);if(b)b.style.display=ocultas.has(p)?'none':'';});
+  // Oculta el título de un grupo del menú si se han ocultado todas sus pestañas
+  document.querySelectorAll('.nav-label').forEach(l=>{let s=l.nextElementSibling,alguna=false;while(s&&!s.classList.contains('nav-label')){if(s.style.display!=='none')alguna=true;s=s.nextElementSibling;}l.style.display=alguna?'':'none';});
+  const activa=document.querySelector('.page.active')?.id.replace('page-','');
+  if(activa&&ocultas.has(activa))showPage('dashboard');
+}
+function renderPestanasLista(){
+  const el=document.getElementById('pestanasLista');if(!el)return;
+  const ocultas=new Set(STATE.pestanasOcultas||[]);
+  el.innerHTML='<div class="room-detail-row"><span>📊 Dashboard</span><span class="text-muted text-sm">Siempre visible</span></div>'
+    +Object.entries(PESTANAS).map(([p,t])=>`<label class="room-detail-row" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><span>${t}</span><input type="checkbox" ${ocultas.has(p)?'':'checked'} onchange="cambiarPestana('${p}',this.checked)" style="width:auto;accent-color:var(--accent);transform:scale(1.2)"></label>`).join('')
+    +'<div class="room-detail-row"><span>⚙️ Configurar</span><span class="text-muted text-sm">Siempre visible</span></div>';
+}
+async function cambiarPestana(p,visible){
+  const prev=STATE.pestanasOcultas||[];
+  const nuevas=visible?prev.filter(x=>x!==p):[...new Set([...prev,p])];
+  STATE.pestanasOcultas=nuevas;aplicarPestanas();
+  const{error}=await sb.from('user_prefs').upsert({user_id:STATE.user.id,pestanas_ocultas:nuevas},{onConflict:'user_id'});
+  if(error){STATE.pestanasOcultas=prev;aplicarPestanas();renderPestanasLista();toast('No se pudo guardar: '+error.message,'error');return;}
+  bumpSync();toast((visible?'Se muestra ':'Se oculta ')+PESTANAS[p]);
 }
 
 // COBROS ALQUILER
 async function crearCobrosAlquiler(){
-  const elegibles=STATE.habitaciones.filter(h=>h.estado==='ocupada'&&STATE.inquilinos.find(i=>i.habitacion_id===h.id&&i.estado==='activo'));
+  const elegibles=STATE.habitaciones.filter(h=>h.estado==='ocupada'&&STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso')));
   if(!elegibles.length){toast('No hay habitaciones ocupadas con inquilino activo','error');return;}
   const hoy=new Date();const mes=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0');const fecha=mes+'-05';let rows=[];
-  elegibles.forEach(h=>{const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&i.estado==='activo');const existe=STATE.cobros.find(co=>co.inquilino_id===inq.id&&co.habitacion_id===h.id&&co.mes===mes&&co.concepto==='Alquiler');if(!existe)rows.push({user_id:STATE.user.id,inquilino_id:inq.id,habitacion_id:h.id,concepto:'Alquiler',mes,importe:h.precio,metodo:'Transferencia',estado:'pendiente',fecha,notas:'Generado automaticamente'});});
+  elegibles.forEach(h=>{const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));const existe=STATE.cobros.find(co=>co.inquilino_id===inq.id&&co.habitacion_id===h.id&&co.mes===mes&&co.concepto==='Alquiler');if(!existe)rows.push({user_id:STATE.user.id,inquilino_id:inq.id,habitacion_id:h.id,concepto:'Alquiler',mes,importe:h.precio,metodo:'Transferencia',estado:'pendiente',fecha,notas:'Generado automaticamente'});});
   if(!rows.length){toast('Ya existen cobros de alquiler para este mes','error');return;}
   const{data,error}=await sb.from('cobros').insert(rows).select();if(error){toast(error.message,'error');return;}
   STATE.cobros.unshift(...(data||[]));renderCobros();toast(rows.length+' cobro(s) de alquiler creados para '+mes);
@@ -2110,11 +2340,11 @@ async function crearCobrosAlquiler(){
 // COBROS SUMINISTROS PRORATEADOS
 async function crearCobrosProrateados(){
   const pendientes=STATE.gastos.filter(g=>!g.pagada);if(!pendientes.length){toast('No hay facturas pendientes de prorrateo','error');return;}
-  const elegibles=STATE.habitaciones.filter(h=>h.estado==='ocupada'&&STATE.inquilinos.find(i=>i.habitacion_id===h.id&&i.estado==='activo'));if(!elegibles.length){toast('No hay habitaciones ocupadas con inquilino activo','error');return;}
+  const elegibles=STATE.habitaciones.filter(h=>h.estado==='ocupada'&&STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso')));if(!elegibles.length){toast('No hay habitaciones ocupadas con inquilino activo','error');return;}
   const hoy=new Date();const mes=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0');const fecha=hoyLocal(hoy);
   // Cada factura se reparte según los porcentajes de Configuración > Reparto facturas (por defecto, a partes iguales)
   const partes=pendientes.map(g=>repartirImporte(Number(g.importe),elegibles));
-  const cobroRows=elegibles.map((h,k)=>{const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&i.estado==='activo');const detalle=pendientes.map((g,j)=>`${getSuml(g.tipo).icono}${g.tipo} ${fmtD(g.fecha_inicio)}→${fmtD(g.fecha_fin)} €${fmt(partes[j][k])}`).join(' | ');const importe=Math.round(partes.reduce((s,p)=>s+p[k],0)*100)/100;return{user_id:STATE.user.id,inquilino_id:inq.id,habitacion_id:h.id,concepto:'Suministros',mes,importe,metodo:'Transferencia',estado:'pendiente',fecha,notas:'Prorrateo: '+detalle};});
+  const cobroRows=elegibles.map((h,k)=>{const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));const detalle=pendientes.map((g,j)=>`${getSuml(g.tipo).icono}${g.tipo} ${fmtD(g.fecha_inicio)}→${fmtD(g.fecha_fin)} €${fmt(partes[j][k])}`).join(' | ');const importe=Math.round(partes.reduce((s,p)=>s+p[k],0)*100)/100;return{user_id:STATE.user.id,inquilino_id:inq.id,habitacion_id:h.id,concepto:'Suministros',mes,importe,metodo:'Transferencia',estado:'pendiente',fecha,notas:'Prorrateo: '+detalle};});
   const resumen=cobroRows.map(r=>(STATE.habitaciones.find(h=>h.id===r.habitacion_id)?.nombre||'?')+': €'+fmt(r.importe)).join('\n');
   if(!confirm('Se van a generar estos cobros de suministros:\n\n'+resumen+'\n\n¿Continuar?'))return;
   const histRows=pendientes.map(g=>({user_id:STATE.user.id,gasto_id_origen:g.id,tipo:g.tipo,fecha_inicio:g.fecha_inicio,fecha_fin:g.fecha_fin,importe:g.importe,proveedor:g.proveedor,num_factura:g.num_factura,notas:g.notas,motivo:'Prorrateada'}));
@@ -2131,6 +2361,40 @@ async function crearCobrosProrateados(){
 }
 
 // DASHBOARD
+// MENSAJE DE RECORDATORIO DE PAGO (debajo de los pendientes de cada habitación)
+const _mensajes={};
+function mesTexto(ym){if(!ym)return '';const[y,m]=ym.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('es',{month:'long',year:'numeric'});}
+function textoRecordatorio(persona,cobros){
+  const total=cobros.reduce((s,c)=>s+Number(c.importe||0),0);
+  const lineas=cobros.map(c=>'- '+(c.concepto||'Cobro')+(c.mes?' de '+mesTexto(c.mes):'')+': '+fmt(c.importe)+' €');
+  return 'Hola '+persona+'\n\n¿Has podido realizar el ingreso de los gastos pendientes?\n\n'+lineas.join('\n')+(cobros.length>1?'\nTotal: '+fmt(total)+' €':'')+'\n\nGracias!';
+}
+function bloqueRecordatorio(h,inq,cobPend){
+  // Destinatario: el inquilino de los cobros si todos son de la misma persona; si no, el inquilino activo
+  const ids=[...new Set(cobPend.map(c=>c.inquilino_id).filter(Boolean))];
+  const dest=(ids.length===1&&STATE.inquilinos.find(i=>i.id===ids[0]))||inq;
+  const persona=dest?dest.nombre.split(' ')[0]:'';
+  const texto=textoRecordatorio(persona,cobPend);
+  _mensajes[h.id]={texto,telefono:dest?.telefono||''};
+  const tel=(dest?.telefono||'').replace(/[^\d+]/g,'');
+  return '<div onclick="event.stopPropagation()" style="margin-top:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:default">'
+    +'<div style="font-size:10px;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">💬 Mensaje para enviar</div>'
+    +'<div style="font-size:12px;white-space:pre-wrap;color:var(--text);margin-bottom:8px">'+esc(texto)+'</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="copiarRecordatorio(\''+h.id+'\')">📋 Copiar</button>'
+    +(tel?'<button class="btn btn-secondary btn-sm" onclick="whatsappRecordatorio(\''+h.id+'\')">🟢 WhatsApp</button>':'')
+    +'</div></div>';
+}
+async function copiarRecordatorio(habId){
+  const m=_mensajes[habId];if(!m)return;
+  try{await navigator.clipboard.writeText(m.texto);toast('Mensaje copiado');}
+  catch(_){const t=document.createElement('textarea');t.value=m.texto;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Mensaje copiado');}
+}
+function whatsappRecordatorio(habId){
+  const m=_mensajes[habId];if(!m)return;
+  let tel=m.telefono.replace(/[^\d+]/g,'');
+  if(tel.startsWith('+'))tel=tel.slice(1);else if(tel.length===9)tel='34'+tel; // móvil español sin prefijo
+  window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(m.texto),'_blank','noopener');
+}
 function renderDashboard(){
   const th=STATE.habitaciones.length;const oc=STATE.habitaciones.filter(h=>h.estado==='ocupada').length;const li=STATE.habitaciones.filter(h=>h.estado==='libre').length;const pct=th?Math.round(oc/th*100):0;
   const ia=STATE.inquilinos.filter(i=>i.estado==='activo').length;const mo=STATE.inquilinos.filter(i=>i.estado==='moroso').length;
@@ -2153,7 +2417,7 @@ function renderDashboard(){
   const grid=document.getElementById('dashboardHabs');const habsPiso=STATE.habitaciones.filter(h=>!STATE.currentPisoId||h.piso_id===STATE.currentPisoId);const pisoActivo=getCurrentPiso();
   if(!habsPiso.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px 20px"><div style="font-size:40px;margin-bottom:10px">🏠</div><div style="font-family:var(--font-title);font-size:18px;font-weight:700">${pisoActivo?esc(pisoActivo.nombre):'Sin inmueble'}</div>${pisoActivo&&pisoActivo.direccion?`<div style="font-size:13px;color:var(--text2);margin-top:4px">${esc(pisoActivo.direccion)}</div>`:''}</div>`;return;}
   grid.innerHTML=habsPiso.map(h=>{
-    const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&i.estado==='activo');
+    const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));
     const uc=STATE.cobros.find(c=>c.habitacion_id===h.id);
     // Cobros pendientes de esta habitación, con su total
     const cobPend=STATE.cobros.filter(c=>c.habitacion_id===h.id&&c.estado==='pendiente');
@@ -2162,7 +2426,7 @@ function renderDashboard(){
       +'<div style="font-size:10px;font-weight:600;color:var(--accent2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">⏳ Pendiente de pago</div>'
       +cobPend.map(c=>'<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--text2)">'+esc(c.concepto)+(c.mes?' · '+esc(c.mes):'')+'</span><span style="font-weight:600;color:var(--accent2)">€'+fmt(c.importe)+'</span></div>').join('')
       +'<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--accent2) 30%,transparent)"><span>Total pendiente'+(inq?' · '+esc(inq.nombre.split(' ')[0]):'')+'</span><span style="color:var(--accent2)">€'+fmt(totalPend)+'</span></div>'
-      +'</div>':'';
+      +'</div>'+bloqueRecordatorio(h,inq,cobPend):'';
     return `<div class="card" style="cursor:pointer;display:flex;flex-direction:column" onclick="showPage('habitaciones')">
       <div class="card-header"><div class="card-title">${esc(h.nombre)}</div><span class="badge badge-${h.estado}">● ${cap(h.estado)}</span></div>
       <div class="room-detail-row"><span class="room-detail-label">Renta</span><span class="room-detail-value text-green">€${h.precio}/mes</span></div>
@@ -2256,7 +2520,7 @@ function renderChartOcupacion(){
   const kpis=document.getElementById('statsOcupKpis');
   if(kpis){
     const hoy=new Date();
-    const inqActivos=STATE.inquilinos.filter(i=>i.estado==='activo');
+    const inqActivos=STATE.inquilinos.filter(i=>i.estado==='activo'||i.estado==='moroso');
     let cardsHtml='';
     inqActivos.forEach(inq=>{
       const ct=STATE.contratos.find(c=>c.inquilino_id===inq.id&&c.estado==='vigente');
