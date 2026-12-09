@@ -291,7 +291,7 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
   <div id="gastosStats" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px"></div>
   <div class="gastos-panel active" id="gpanel-pendientes">
     <div class="filters" id="gastosFilters"><button class="filter-btn active" onclick="filterGastos('todos',this)">Todos</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Proveedor</th><th>Inicio cobro</th><th>Fin cobro</th><th>Importe</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="gastosTable"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Proveedor</th><th>Inicio periodo</th><th>Fin periodo</th><th>Importe</th><th>Estado</th><th title="Marca cuando el cargo aparezca en el banco">💳 Banco</th><th>Acciones</th></tr></thead><tbody id="gastosTable"></tbody></table></div>
     <div class="mob-list" id="gastosMob"></div>
   </div>
   <div class="gastos-panel" id="gpanel-historico">
@@ -307,7 +307,7 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
       <input type="month" id="hFiltArchivado" onchange="renderHistorico()" title="Archivado en mes" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);font-size:12px;outline:none">
       <button class="btn btn-secondary btn-sm" onclick="clearHistoricoFiltros()" style="font-size:12px">✕ Limpiar</button>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Proveedor</th><th>Inicio cobro</th><th>Fin cobro</th><th>Importe</th><th>N.º Factura</th><th>Motivo</th><th>💳 Banco</th><th>Archivado</th><th>Acciones</th></tr></thead><tbody id="historicoTable"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Proveedor</th><th>Inicio periodo</th><th>Fin periodo</th><th>Importe</th><th>N.º Factura</th><th>Motivo</th><th>💳 Banco</th><th>Archivado</th><th>Acciones</th></tr></thead><tbody id="historicoTable"></tbody></table></div>
     <div class="mob-list" id="historicoMob"></div>
   </div>
   <div class="gastos-panel" id="gpanel-grafico">
@@ -317,7 +317,7 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
 </div>
 <div class="page" id="page-configurar">
   <div class="topbar"><div><div class="page-title">⚙️ Configurar</div><div class="page-sub">Configuración general</div></div></div>
-  <div class="cfg-tabs"><button class="cfg-tab active" onclick="switchCfgTab('inmuebles',this)">🏠 Inmuebles</button><button class="cfg-tab" onclick="switchCfgTab('suministros',this)">⚡ Suministros</button><button class="cfg-tab" onclick="switchCfgTab('reparto',this)">📊 Reparto facturas</button><button class="cfg-tab" onclick="switchCfgTab('cuenta',this)">🏢 Mi empresa</button><button class="cfg-tab" onclick="switchCfgTab('botones',this)">⚡ Botones rápidos</button><button class="cfg-tab" onclick="switchCfgTab('pestanas',this)">👁 Pestañas</button><button class="cfg-tab" onclick="switchCfgTab('estilo',this)">🎨 Estilo</button><button class="cfg-tab" onclick="switchCfgTab('readme',this)">📖 READ ME</button></div>
+  <div class="cfg-tabs"><button class="cfg-tab active" onclick="switchCfgTab('inmuebles',this)">🏠 Inmuebles</button><button class="cfg-tab" onclick="switchCfgTab('suministros',this)">⚡ Suministros</button><button class="cfg-tab" onclick="switchCfgTab('reparto',this)">📊 Reparto facturas</button><button class="cfg-tab" onclick="switchCfgTab('cuenta',this)">🏢 Mi empresa</button><button class="cfg-tab" onclick="switchCfgTab('botones',this)">⚡ Botones rápidos</button><button class="cfg-tab" onclick="switchCfgTab('pestanas',this)">👁 Pestañas</button><button class="cfg-tab" onclick="switchCfgTab('estilo',this)">🎨 Estilo</button><button class="cfg-tab" onclick="switchCfgTab('backup',this)">💾 Copia de seguridad</button><button class="cfg-tab" onclick="switchCfgTab('readme',this)">📖 READ ME</button></div>
   <div class="cfg-panel active" id="cfgpanel-inmuebles">
     <div class="cfg-header"><div><div style="font-family:var(--font-title);font-weight:700;font-size:16px">Inmuebles</div><div class="text-sm text-muted">Gestiona tus propiedades</div></div><button class="btn btn-primary cfg-btn" onclick="openModalNuevoPiso()">+ Nuevo inmueble</button></div>
     <div id="pisosGrid"></div>
@@ -374,6 +374,21 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
   <div class="cfg-panel" id="cfgpanel-pestanas">
     <div class="cfg-header"><div><div style="font-family:var(--font-title);font-weight:700;font-size:16px">👁 Pestañas visibles</div><div class="text-sm text-muted">Oculta las secciones que no uses. Es una preferencia de tu usuario; no borra ningún dato.</div></div></div>
     <div class="card" style="max-width:440px"><div id="pestanasLista"></div></div>
+  </div>
+  <!-- PANEL COPIA DE SEGURIDAD -->
+  <div class="cfg-panel" id="cfgpanel-backup">
+    <div class="cfg-header"><div><div style="font-family:var(--font-title);font-weight:700;font-size:16px">💾 Copia de seguridad</div><div class="text-sm text-muted">Descarga todos tus datos y documentos en un único archivo</div></div></div>
+    <div class="card" style="max-width:560px">
+      <div style="font-size:13px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        <div>Se descarga un archivo <strong>.zip</strong> con:</div>
+        <div>• <strong>backup.json</strong>: todas las tablas (inmuebles, habitaciones, inquilinos, contratos, cobros, facturas, histórico, banco, siniestros, datos de interés, propietarios, bugs, botones y preferencias), con sus identificadores originales.</div>
+        <div>• <strong>archivos/</strong>: todos tus documentos (contratos y adjuntos), incluidos los que se quitaron de la app pero se conservaron.</div>
+        <div>• <strong>LEEME.txt</strong>: qué contiene y cómo restaurarlo.</div>
+        <div class="text-muted">Guárdalo fuera de este ordenador (OneDrive, Google Drive, un USB…). Contiene datos personales de inquilinos: no lo compartas.</div>
+      </div>
+      <div id="backupEstado" class="text-sm text-muted" style="margin-bottom:12px"></div>
+      <button class="btn btn-primary" id="btnBackup" onclick="descargarCopiaSeguridad()">💾 Descargar copia completa</button>
+    </div>
   </div>
   <!-- PANEL ESTILO -->
   <div class="cfg-panel" id="cfgpanel-estilo">
@@ -640,10 +655,10 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
         <div class="form-group"><label>Proveedor</label><input id="extGProveedor"></div>
       </div>
       <div class="form-row" id="extGFechasRango">
-        <div class="form-group"><label>Fecha inicio cobro</label><input type="date" id="extGFechaInicio"></div>
-        <div class="form-group"><label>Fecha fin cobro</label><input type="date" id="extGFechaFin"></div>
+        <div class="form-group"><label>Inicio del periodo facturado</label><input type="date" id="extGFechaInicio"></div>
+        <div class="form-group"><label>Fin del periodo facturado</label><input type="date" id="extGFechaFin"></div>
       </div>
-      <div class="form-group" id="extGFechaUnicaWrap" style="display:none"><label>Fecha de cobro</label><input type="date" id="extGFechaUnica"></div>
+      <div class="form-group" id="extGFechaUnicaWrap" style="display:none"><label>Fecha de la factura</label><input type="date" id="extGFechaUnica"></div>
       <div class="form-row">
         <div class="form-group"><label>Importe (€)</label><input type="number" step="0.01" id="extGImporte"></div>
         <div class="form-group"><label>N.º Factura</label><input id="extGNumFactura"></div>
@@ -770,12 +785,13 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
   <div class="modal-title" id="modalGastoTitle">Nueva factura</div>
   <div class="form-row"><div class="form-group"><label>Tipo de suministro</label><select id="gtTipo" onchange="onGastoTipoChange()"></select></div><div class="form-group"><label>Proveedor</label><input id="gtProveedor" placeholder="Iberdrola, Endesa..."></div></div>
   <!-- Fechas rango (suministros normales) -->
-  <div class="form-row" id="gtFechasRango"><div class="form-group"><label>Fecha inicio cobro</label><input type="date" id="gtFechaInicio"></div><div class="form-group"><label>Fecha fin cobro</label><input type="date" id="gtFechaFin"></div></div>
+  <div class="form-row" id="gtFechasRango"><div class="form-group"><label>Inicio del periodo facturado</label><input type="date" id="gtFechaInicio"></div><div class="form-group"><label>Fin del periodo facturado</label><input type="date" id="gtFechaFin"></div></div>
   <!-- Fecha única (suministros con fecha_unica=true) -->
-  <div class="form-group" id="gtFechaUnicaWrap" style="display:none"><label>Fecha de cobro</label><input type="date" id="gtFechaUnica"></div>
+  <div class="form-group" id="gtFechaUnicaWrap" style="display:none"><label>Fecha de la factura</label><input type="date" id="gtFechaUnica"></div>
   <div class="form-row"><div class="form-group"><label>Importe total (EUR)</label><input type="number" id="gtImporte" step="0.01" placeholder="85.50"></div><div class="form-group"><label>N factura</label><input id="gtNumFactura" placeholder="FAC-2025-001"></div></div>
   <div class="form-group"><label>Pagada por los inquilinos?</label><select id="gtPagada"><option value="false">No - pendiente de prorrateo</option><option value="true">Si</option><option value="noProrratea">No se prorratea</option></select></div>
   <div class="form-group"><label>Notas</label><textarea id="gtNotas"></textarea></div>
+  <div class="form-group" id="gtFechaCobroWrap" style="display:none"><label>💳 Fecha del cargo en el banco</label><input type="date" id="gtFechaCobro"></div>
   <input type="hidden" id="gtEditId">
   <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalGasto')">Cancelar</button><button class="btn btn-primary" onclick="saveGasto()">Guardar</button></div>
 </div></div>
@@ -795,9 +811,9 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
 <div class="modal-overlay" id="modalHistoricoGasto"><div class="modal">
   <div class="modal-title">Editar registro histórico</div>
   <div class="form-row"><div class="form-group"><label>Tipo de suministro</label><select id="hgTipo"></select></div><div class="form-group"><label>Proveedor</label><input id="hgProveedor" placeholder="Iberdrola, Endesa..."></div></div>
-  <div class="form-row"><div class="form-group"><label>Fecha inicio cobro</label><input type="date" id="hgFechaInicio"></div><div class="form-group"><label>Fecha fin cobro</label><input type="date" id="hgFechaFin"></div></div>
+  <div class="form-row"><div class="form-group"><label>Inicio del periodo facturado</label><input type="date" id="hgFechaInicio"></div><div class="form-group"><label>Fin del periodo facturado</label><input type="date" id="hgFechaFin"></div></div>
   <div class="form-row"><div class="form-group"><label>Importe total (€)</label><input type="number" id="hgImporte" step="0.01"></div><div class="form-group"><label>N.º Factura</label><input id="hgNumFactura"></div></div>
-  <div class="form-group"><label>Motivo de archivo</label><input id="hgMotivo"></div>
+  <div class="form-row"><div class="form-group"><label>Motivo de archivo</label><input id="hgMotivo"></div><div class="form-group" id="hgFechaCobroWrap"><label>💳 Fecha del cargo en el banco</label><input type="date" id="hgFechaCobro"></div></div>
   <div class="form-group"><label>Notas</label><textarea id="hgNotas"></textarea></div>
   <input type="hidden" id="hgEditId">
   <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalHistoricoGasto')">Cancelar</button><button class="btn btn-primary" onclick="saveHistoricoGasto()">Guardar</button></div>
@@ -805,44 +821,43 @@ try{aplicarTema(localStorage.getItem('tema')||'noche');}catch(_){aplicarTema('no
 
 <div class="toast" id="toast"></div>
 
+<!-- MODAL FECHA DE CARGO EN BANCO -->
+<div class="modal-overlay" id="modalFechaCobro"><div class="modal" style="max-width:380px">
+  <div class="modal-title">💳 Cargo en el banco</div>
+  <div class="text-sm text-muted" style="margin-bottom:12px" id="fcResumen"></div>
+  <div class="form-group"><label>Fecha en que se cobró en el banco</label><input type="date" id="fcFecha"></div>
+  <div class="modal-footer"><button class="btn btn-secondary" onclick="resolverFechaCobro(null)">Cancelar</button><button class="btn btn-primary" onclick="resolverFechaCobro(v('fcFecha'))">Crear apunte</button></div>
+</div></div>
+
 <!-- MODAL BOTÓN RÁPIDO -->
-<div class="modal-overlay" id="modalBoton"><div class="modal">
+<div class="modal-overlay" id="modalBoton"><div class="modal" style="max-width:620px">
   <div class="modal-title" id="modalBotonTitle">Nuevo botón rápido</div>
   <div class="form-row">
     <div class="form-group"><label>Icono</label><input id="btIcono" maxlength="4" placeholder="🌡️" style="font-size:20px;text-align:center"></div>
     <div class="form-group"><label>Texto del botón</label><input id="btEtiqueta" placeholder="Término fijo ACS"></div>
   </div>
-  <div class="form-group"><label>Qué hace al pulsarlo</label>
-    <select id="btAccion" onchange="onBotonAccionChange()">
-      <option value="factura_prorrateo">⚡ Crear factura pendiente de prorratear entre inquilinos</option>
-      <option value="factura_propietario">🏠 Crear factura que paga el propietario (va al histórico)</option>
-      <option value="cobro_inquilinos">💸 Crear un cobro a cada habitación ocupada</option>
-      <option value="banco_gasto">🔴 Apuntar un gasto en Banco</option>
-      <option value="banco_ingreso">💚 Apuntar un ingreso en Banco</option>
-    </select>
-  </div>
-  <div class="form-row">
-    <div class="form-group" id="btTipoWrap"><label>Tipo de suministro</label><select id="btTipo"></select></div>
-    <div class="form-group"><label id="btConceptoLabel">Proveedor / concepto</label><input id="btConcepto" placeholder="Término fijo ACS"></div>
-  </div>
-  <div class="form-row">
-    <div class="form-group"><label id="btImporteLabel">Importe (€)</label><input type="number" id="btImporte" step="0.01" placeholder="0.00"></div>
-    <div class="form-group"><label>Fecha que se pone</label>
-      <select id="btFecha" onchange="document.getElementById('btDiaWrap').style.display=this.value==='dia'?'':'none'"><option value="hoy">El día que se pulsa</option><option value="dia">Un día fijo del mes</option></select>
-    </div>
-  </div>
-  <div class="form-group" id="btDiaWrap" style="display:none"><label>Día del mes (1-28)</label><input type="number" id="btDia" min="1" max="28" value="1"></div>
-  <div class="form-group"><label>Notas que se añaden</label><input id="btNotas" placeholder="Se completa con el mes, p. ej. «Término fijo ACS 2026-12»"></div>
   <div class="form-group"><label>Dónde aparece</label>
     <select id="btUbicacion"><option value="facturas">En Facturas</option><option value="dashboard">En el Dashboard</option><option value="ambos">En los dos</option></select>
   </div>
-  <div style="display:flex;flex-direction:column;gap:8px;background:var(--surface2);border-radius:8px;padding:12px">
-    <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><input type="checkbox" id="btPreguntar" style="width:auto;accent-color:var(--accent)"> Preguntar el importe cada vez que se pulse</label>
-    <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><input type="checkbox" id="btConfirmar" checked style="width:auto;accent-color:var(--accent)"> Pedir confirmación antes de crear</label>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px">
+    <div style="font-family:var(--font-title);font-weight:700;font-size:14px">Acciones que hace (en orden)</div>
+    <button class="btn btn-secondary btn-sm" onclick="anadirAccionBoton()">+ Añadir acción</button>
+  </div>
+  <div id="btAcciones"></div>
+  <div style="display:flex;flex-direction:column;gap:8px;background:var(--surface2);border-radius:8px;padding:12px;margin-top:6px">
+    <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><input type="checkbox" id="btConfirmar" checked style="width:auto;accent-color:var(--accent)"> Revisar antes de crear (permite cambiar importes y fechas)</label>
     <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><input type="checkbox" id="btUnaVez" checked style="width:auto;accent-color:var(--accent)"> Avisar si ya se usó este mes</label>
   </div>
   <input type="hidden" id="btEditId">
   <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalBoton')">Cancelar</button><button class="btn btn-primary" onclick="saveBoton()">Guardar</button></div>
+</div></div>
+
+<!-- MODAL USAR BOTÓN RÁPIDO -->
+<div class="modal-overlay" id="modalUsarBoton"><div class="modal" style="max-width:560px">
+  <div class="modal-title" id="ubTitulo">Botón rápido</div>
+  <div class="text-sm text-muted" style="margin-bottom:12px">Revisa lo que se va a crear. Puedes ajustar cada importe, fecha y propietario.</div>
+  <div id="ubAcciones"></div>
+  <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalUsarBoton')">Cancelar</button><button class="btn btn-primary" id="ubEjecutar" onclick="ejecutarBotonDesdeModal()">Crear</button></div>
 </div></div>
 
 <!-- MODAL PROPIETARIO -->
@@ -1277,7 +1292,7 @@ function switchCfgTab(tab,btn){
   btn.classList.add('active');document.getElementById('cfgpanel-'+tab).classList.add('active');
   if(tab==='suministros')renderSuministrosTable();if(tab==='inmuebles')renderPisosGrid();
   if(tab==='estilo')renderTemas();if(tab==='reparto')renderReparto();
-  if(tab==='botones')renderBotonesLista();if(tab==='pestanas')renderPestanasLista();
+  if(tab==='botones')renderBotonesLista();if(tab==='pestanas')renderPestanasLista();if(tab==='backup')renderBackupEstado();
   if(tab==='cuenta'){const inp=document.getElementById('cfgEmpresaInput');if(inp)inp.value=STATE.empresa||'';const tf=document.getElementById('cfgTerminoFijoInput');if(tf)tf.value=STATE.terminoFijoAcs||'';renderPropietariosTable();}
   // tab==='readme' no necesita render dinámico
 }
@@ -1891,6 +1906,9 @@ function openModalGasto(id=null){
   document.getElementById('modalGastoTitle').textContent=id?'Editar factura':'Nueva factura de suministro';
   if(id){const g=STATE.gastos.find(x=>x.id===id);document.getElementById('gtTipo').value=g.tipo;document.getElementById('gtFechaInicio').value=g.fecha_inicio||'';document.getElementById('gtFechaFin').value=g.fecha_fin||'';document.getElementById('gtFechaUnica').value=g.fecha_fin||g.fecha_inicio||'';document.getElementById('gtImporte').value=g.importe;document.getElementById('gtProveedor').value=g.proveedor||'';document.getElementById('gtNumFactura').value=g.num_factura||'';document.getElementById('gtPagada').value=String(g.pagada||false);document.getElementById('gtNotas').value=g.notas||'';document.getElementById('gtEditId').value=id;}
   else{['gtImporte','gtProveedor','gtNumFactura','gtNotas','gtFechaInicio','gtFechaFin','gtFechaUnica'].forEach(f=>document.getElementById(f).value='');document.getElementById('gtPagada').value='false';document.getElementById('gtEditId').value='';}
+  const gc=id?STATE.gastos.find(x=>x.id===id):null;
+  document.getElementById('gtFechaCobroWrap').style.display=gc?.cobrado_banco?'':'none';
+  document.getElementById('gtFechaCobro').value=gc?.fecha_cobro||'';
   onGastoTipoChange();
   openModal('modalGasto');
 }
@@ -1904,15 +1922,18 @@ async function saveGasto(){
   const estadoSel=v('gtPagada'); // 'false' pendiente | 'true' pagada | 'noProrratea'
   const payload={tipo:v('gtTipo'),fecha_inicio:fechaInicio,fecha_fin:fechaFin,importe:imp,proveedor:v('gtProveedor')||null,num_factura:v('gtNumFactura')||null,pagada:estadoSel!=='false',notas:v('gtNotas')||null};
   const eid=v('gtEditId');
+  const prevG=eid?STATE.gastos.find(x=>x.id===eid):null;
+  if(prevG?.cobrado_banco)payload.fecha_cobro=v('gtFechaCobro')||prevG.fecha_cobro||null;
   try{
     if(estadoSel==='false'){
       const row=await dbSave('gastos',payload,eid||null);
       if(eid){const i=STATE.gastos.findIndex(x=>x.id===eid);STATE.gastos[i]=row;toast('Actualizada');}
       else{STATE.gastos.unshift(row);toast('Factura registrada');}
+      if(row.cobrado_banco)await actualizarApunteFactura(row);
     } else {
       // Pagada o "No se prorratea": va directa al histórico (nunca se queda oculta en pendientes).
-      // No se crea apunte en banco aquí: se crea al marcar "Cobrado del banco" en el histórico.
-      await archivarGasto({...payload,id:eid||null},estadoSel==='noProrratea'?'No se prorratea':'Pagada');
+      // Si ya estaba marcada como cargada en el banco, su apunte pasa con ella; si no, se marca después en el histórico.
+      await archivarGasto({...(prevG||{}),...payload,id:eid||null},estadoSel==='noProrratea'?'No se prorratea':'Pagada');
       if(eid){await dbDelete('gastos',eid);STATE.gastos=STATE.gastos.filter(x=>x.id!==eid);}
       toast('Factura archivada en el histórico. Márcala como "Cobrado del banco" cuando aparezca el cargo real.');
     }
@@ -1922,11 +1943,80 @@ async function saveGasto(){
 }
 // Copia una factura al histórico con el motivo indicado
 async function archivarGasto(g,motivo){
-  const hRow={user_id:STATE.user.id,gasto_id_origen:g.id||null,tipo:g.tipo,fecha_inicio:g.fecha_inicio,fecha_fin:g.fecha_fin,importe:g.importe,proveedor:g.proveedor,num_factura:g.num_factura,notas:g.notas,motivo};
+  const hRow=filaHistorico(g,motivo);
   const{data,error}=await sb.from('historico_gastos').insert(hRow).select().single();
   if(error)throw error;
-  STATE.historicoGastos.unshift(data);bumpSync();
+  STATE.historicoGastos.unshift(data);
+  // Si ya estaba cargada en el banco, su apunte pasa a apuntar al registro del histórico (no se crea otro)
+  if(g.id&&g.cobrado_banco)await reenlazarApunte(g.id,data.id,'historico_gasto');
+  bumpSync();
   return data;
+}
+function filaHistorico(g,motivo){
+  return{user_id:STATE.user.id,gasto_id_origen:g.id||null,tipo:g.tipo,fecha_inicio:g.fecha_inicio,fecha_fin:g.fecha_fin,importe:g.importe,proveedor:g.proveedor,num_factura:g.num_factura,notas:g.notas,motivo,cobrado_banco:!!g.cobrado_banco,fecha_cobro:g.fecha_cobro||null};
+}
+// Mueve los apuntes de banco de un registro a otro (factura pendiente ↔ histórico) sin duplicarlos
+async function reenlazarApunte(origenId,nuevoId,origen){
+  const{data,error}=await sb.from('movimientos_banco').update({origen_id:nuevoId,origen}).eq('origen_id',origenId).select();
+  if(error)throw error;
+  (data||[]).forEach(m=>{const i=STATE.banco.findIndex(x=>x.id===m.id);if(i>=0)STATE.banco[i]=m;else STATE.banco.unshift(m);});
+}
+function conceptoFactura(g){return g.tipo+(g.proveedor?' — '+g.proveedor:'')+(g.num_factura?' ('+g.num_factura+')':'');}
+// Si la factura ya tiene apunte, refleja en él el importe y la fecha de cargo actuales
+async function actualizarApunteFactura(g){
+  for(const m of STATE.banco.filter(x=>x.origen_id===g.id)){
+    const cambios={importe:g.importe,fecha:g.fecha_cobro||m.fecha,concepto:conceptoFactura(g)};
+    if(Number(m.importe)===Number(cambios.importe)&&m.fecha===cambios.fecha&&m.concepto===cambios.concepto)continue;
+    const{data,error}=await sb.from('movimientos_banco').update(cambios).eq('id',m.id).select().single();
+    if(error)throw error;
+    STATE.banco[STATE.banco.findIndex(x=>x.id===m.id)]=data;
+  }
+}
+// Pide la fecha real del cargo; devuelve 'YYYY-MM-DD' o null si se cancela
+let _resolverFechaCobro=null;
+function pedirFechaCobro(g){
+  document.getElementById('fcResumen').textContent=conceptoFactura(g)+' · €'+fmt(g.importe)+(g.fecha_inicio?' · periodo '+fmtD(g.fecha_inicio)+' → '+fmtD(g.fecha_fin):'');
+  document.getElementById('fcFecha').value=g.fecha_cobro||hoyLocal();
+  openModal('modalFechaCobro');
+  return new Promise(r=>{_resolverFechaCobro=r;});
+}
+function resolverFechaCobro(valor){
+  closeModal('modalFechaCobro');
+  if(_resolverFechaCobro){const r=_resolverFechaCobro;_resolverFechaCobro=null;r(valor||null);}
+}
+// Marca o desmarca una factura (pendiente o del histórico) como cargada en el banco
+async function marcarCargoBanco(tabla,id,checked){
+  const lista=tabla==='gastos'?STATE.gastos:STATE.historicoGastos;
+  const g=lista.find(x=>x.id===id);if(!g)return;
+  const repintar=()=>tabla==='gastos'?renderGastosTabla():renderHistorico();
+  try{
+    if(checked){
+      const fecha=await pedirFechaCobro(g);
+      if(!fecha){repintar();return;}
+      const{data,error}=await sb.from(tabla).update({cobrado_banco:true,fecha_cobro:fecha}).eq('id',id).select().single();
+      if(error)throw error;
+      lista[lista.findIndex(x=>x.id===id)]=data;
+      if(!STATE.banco.some(m=>m.origen_id===id))
+        await crearApunteBanco({tipo:'gasto',importe:data.importe,fecha,concepto:conceptoFactura(data),notas:data.notas||'',origen:tabla==='gastos'?'gasto':'historico_gasto',origen_id:id});
+      else await actualizarApunteFactura(data);
+      toast('Cargo en banco del '+fmtD(fecha)+' apuntado');
+    }else{
+      if(!confirm('¿Desmarcar? Se quitará su apunte de Banco.')){repintar();return;}
+      const{data,error}=await sb.from(tabla).update({cobrado_banco:false,fecha_cobro:null}).eq('id',id).select().single();
+      if(error)throw error;
+      lista[lista.findIndex(x=>x.id===id)]=data;
+      await borrarApunteBancoPorOrigen(id);
+      toast('Desmarcado — apunte de banco eliminado');
+    }
+    bumpSync();repintar();
+  }catch(e){toast(e.message,'error');repintar();}
+}
+// Celda del check "Banco" con la fecha del cargo debajo
+function celdaCargoBanco(tabla,g){
+  if(g.proveedor==='Término fijo ACS')return '<span class="text-muted text-sm" title="El término fijo ACS no genera apunte en banco">—</span>';
+  const ok=g.cobrado_banco===true||g.cobrado_banco==='true';
+  return `<input type="checkbox" ${ok?'checked':''} style="width:auto;accent-color:var(--accent);cursor:pointer;transform:scale(1.3)" onchange="marcarCargoBanco('${tabla}','${g.id}',this.checked)" title="Marcar cuando el cargo aparezca en el banco">`
+    +(ok&&g.fecha_cobro?`<div class="text-sm text-muted" style="margin-top:3px;white-space:nowrap">${fmtD(g.fecha_cobro)}</div>`:'');
 }
 async function deleteGasto(id){
   if(!confirm('¿Eliminar?'))return;
@@ -1957,9 +2047,9 @@ function renderGastosTabla(){
   let gts=STATE.gastos.filter(g=>!g.pagada);
   if(gtFilter!=='todos')gts=gts.filter(g=>g.tipo===gtFilter);
   const tbody=document.getElementById('gastosTable');
-  if(!gts.length){tbody.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="empty-icon">⚡</div><div class="empty-title">No hay facturas pendientes</div></div></td></tr>`;document.getElementById('gastosMob').innerHTML='';return;}
-  tbody.innerHTML=gts.map(g=>{const s=getSuml(g.tipo);return `<tr><td><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:${esc(s.color)};flex-shrink:0"></span>${esc(s.icono)} <strong>${esc(g.tipo)}</strong></span></td><td class="text-muted">${esc(g.proveedor||'—')}</td><td class="text-muted">${fmtD(g.fecha_inicio)}</td><td class="text-muted">${fmtD(g.fecha_fin)}</td><td class="font-bold text-yellow">€${fmt(g.importe)}</td><td>${g.pagada?'<span class="badge badge-pagado">Prorateada</span>':'<span class="badge badge-pendiente">Pendiente</span>'}</td><td><div class="flex gap-2"><button class="btn btn-secondary btn-sm" onclick="openModalGasto('${g.id}')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteGasto('${g.id}')">🗑</button></div></td></tr>`;}).join('');
-  document.getElementById('gastosMob').innerHTML=gts.map(g=>{const s=getSuml(g.tipo);return `<div class="mob-card"><div class="mob-card-header"><div><div class="mob-card-name">${esc(s.icono)} ${esc(g.tipo)}${g.proveedor?' · '+esc(g.proveedor):''}</div><div class="mob-card-sub">${fmtD(g.fecha_inicio)} → ${fmtD(g.fecha_fin)}</div></div>${g.pagada?'<span class="badge badge-pagado">✓</span>':'<span class="badge badge-pendiente">Pendiente</span>'}</div><div class="mob-card-rows"><span class="mob-card-pill">💶 <strong>€${fmt(g.importe)}</strong></span>${g.num_factura?`<span class="mob-card-pill">${esc(g.num_factura)}</span>`:''}</div><div class="mob-card-actions"><button class="btn btn-secondary btn-sm" onclick="openModalGasto('${g.id}')">✏️ Editar</button><button class="btn btn-danger btn-sm" onclick="deleteGasto('${g.id}')">🗑</button></div></div>`;}).join('');
+  if(!gts.length){tbody.innerHTML=`<tr><td colspan="8"><div class="empty"><div class="empty-icon">⚡</div><div class="empty-title">No hay facturas pendientes</div></div></td></tr>`;document.getElementById('gastosMob').innerHTML='';return;}
+  tbody.innerHTML=gts.map(g=>{const s=getSuml(g.tipo);return `<tr><td><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:${esc(s.color)};flex-shrink:0"></span>${esc(s.icono)} <strong>${esc(g.tipo)}</strong></span></td><td class="text-muted">${esc(g.proveedor||'—')}</td><td class="text-muted">${fmtD(g.fecha_inicio)}</td><td class="text-muted">${fmtD(g.fecha_fin)}</td><td class="font-bold text-yellow">€${fmt(g.importe)}</td><td>${g.pagada?'<span class="badge badge-pagado">Prorateada</span>':'<span class="badge badge-pendiente">Pendiente</span>'}</td><td style="text-align:center">${celdaCargoBanco('gastos',g)}</td><td><div class="flex gap-2"><button class="btn btn-secondary btn-sm" onclick="openModalGasto('${g.id}')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteGasto('${g.id}')">🗑</button></div></td></tr>`;}).join('');
+  document.getElementById('gastosMob').innerHTML=gts.map(g=>{const s=getSuml(g.tipo);return `<div class="mob-card"><div class="mob-card-header"><div><div class="mob-card-name">${esc(s.icono)} ${esc(g.tipo)}${g.proveedor?' · '+esc(g.proveedor):''}</div><div class="mob-card-sub">${fmtD(g.fecha_inicio)} → ${fmtD(g.fecha_fin)}</div></div>${g.pagada?'<span class="badge badge-pagado">✓</span>':'<span class="badge badge-pendiente">Pendiente</span>'}</div><div class="mob-card-rows"><span class="mob-card-pill">💶 <strong>€${fmt(g.importe)}</strong></span>${g.num_factura?`<span class="mob-card-pill">${esc(g.num_factura)}</span>`:''}</div>${g.proveedor==='Término fijo ACS'?'':`<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">${celdaCargoBanco('gastos',g)}<span class="text-sm text-muted">Cargado en el banco</span></div>`}<div class="mob-card-actions"><button class="btn btn-secondary btn-sm" onclick="openModalGasto('${g.id}')">✏️ Editar</button><button class="btn btn-danger btn-sm" onclick="deleteGasto('${g.id}')">🗑</button></div></div>`;}).join('');
 }
 function clearHistoricoFiltros(){
   ['hFiltTipo','hFiltProveedor','hFiltDesde','hFiltHasta','hFiltArchivado'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
@@ -2009,10 +2099,7 @@ function renderHistorico(){
       <td class="font-bold">€${fmt(g.importe)}</td>
       <td class="text-muted">${esc(g.num_factura||'—')}</td>
       <td class="text-muted">${esc(g.motivo||'—')}</td>
-      <td style="text-align:center">
-        ${esTermFijo?'<span class="text-muted text-sm" title="El término fijo ACS no genera apunte en banco">—</span>':`<input type="checkbox" ${cobrado?'checked':''} style="width:auto;accent-color:var(--accent);cursor:pointer;transform:scale(1.3)"
-          onchange="toggleCobradoBanco('${g.id}',this.checked)" title="Marcar como cobrado del banco">`}
-      </td>
+      <td style="text-align:center">${celdaCargoBanco('historico_gastos',g)}</td>
       <td class="text-muted text-sm">${arch}</td>
       <td><div class="flex gap-2">
         <button class="btn btn-secondary btn-sm" onclick="openModalHistoricoGasto('${g.id}')" title="Editar">✏️</button>
@@ -2027,7 +2114,7 @@ function renderHistorico(){
     const esTermFijo=g.proveedor==='Término fijo ACS';
     return '<div class="mob-card"><div class="mob-card-header"><div><div class="mob-card-name">'+esc(s.icono)+' '+esc(g.tipo)+(g.proveedor?' · '+esc(g.proveedor):'')+'</div><div class="mob-card-sub">'+fmtD(g.fecha_inicio)+' → '+fmtD(g.fecha_fin)+'</div></div><span class="badge badge-pagado">✓</span></div>'
       +'<div class="mob-card-rows"><span class="mob-card-pill">💶 <strong>€'+fmt(g.importe)+'</strong></span>'+(g.num_factura?'<span class="mob-card-pill">'+esc(g.num_factura)+'</span>':'')+'</div>'
-      +(!esTermFijo?'<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><input type="checkbox" '+(cobrado?'checked':'')+' style="width:auto;accent-color:var(--accent);cursor:pointer" onchange="toggleCobradoBanco(\''+g.id+'\',this.checked)"><span class="text-sm text-muted">Cobrado del banco</span></div>':'')
+      +(!esTermFijo?'<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'+celdaCargoBanco('historico_gastos',g)+'<span class="text-sm text-muted">Cargado en el banco</span></div>':'')
       +'<div class="mob-card-actions"><button class="btn btn-secondary btn-sm" onclick="openModalHistoricoGasto(\''+g.id+'\')">✏️ Editar</button><button class="btn btn-secondary btn-sm" style="color:var(--accent2)" onclick="reactivarGasto(\''+g.id+'\')">&#9851; Reactivar</button><button class="btn btn-danger btn-sm" onclick="deleteHistoricoGasto(\''+g.id+'\')">🗑</button></div></div>';
   }).join('');
 }
@@ -2045,6 +2132,8 @@ function openModalHistoricoGasto(id){
   document.getElementById('hgNumFactura').value=g.num_factura||'';
   document.getElementById('hgMotivo').value=g.motivo||'';
   document.getElementById('hgNotas').value=g.notas||'';
+  document.getElementById('hgFechaCobro').value=g.fecha_cobro||'';
+  document.getElementById('hgFechaCobroWrap').style.display=g.cobrado_banco?'':'none';
   document.getElementById('hgEditId').value=id;
   openModal('modalHistoricoGasto');
 }
@@ -2062,18 +2151,14 @@ async function saveHistoricoGasto(){
     motivo:document.getElementById('hgMotivo').value||null,
     notas:document.getElementById('hgNotas').value||null,
     cobrado_banco:g.cobrado_banco||false,
+    fecha_cobro:g.cobrado_banco?(document.getElementById('hgFechaCobro').value||g.fecha_cobro||null):null,
   };
   try{
     const{data,error}=await sb.from('historico_gastos').update({...payload,user_id:STATE.user.id}).eq('id',id).select().single();
     if(error)throw error;
     const i=STATE.historicoGastos.findIndex(x=>x.id===id);STATE.historicoGastos[i]=data;
-    // Si ya estaba cobrado del banco, el apunte refleja el nuevo importe y fecha
-    if(data.cobrado_banco===true||data.cobrado_banco==='true'){
-      for(const m of STATE.banco.filter(x=>x.origen_id===id)){
-        const{data:mb,error:me}=await sb.from('movimientos_banco').update({importe:data.importe,fecha:data.fecha_fin||data.fecha_inicio||m.fecha}).eq('id',m.id).select().single();
-        if(!me){const j=STATE.banco.findIndex(x=>x.id===m.id);STATE.banco[j]=mb;}
-      }
-    }
+    // Si ya estaba cargado en el banco, el apunte refleja el nuevo importe y la fecha del cargo
+    if(data.cobrado_banco===true||data.cobrado_banco==='true')await actualizarApunteFactura(data);
     bumpSync();closeModal('modalHistoricoGasto');renderHistorico();toast('Registro actualizado');
   }catch(e){toast(e.message,'error');}
 }
@@ -2094,49 +2179,22 @@ async function reactivarGasto(id){
   if(!confirm('¿Reactivar este gasto como pendiente de prorrateo?'))return;
   const g=STATE.historicoGastos.find(x=>x.id===id);if(!g)return;
   try{
-    const payload={tipo:g.tipo,fecha_inicio:g.fecha_inicio,fecha_fin:g.fecha_fin,importe:g.importe,proveedor:g.proveedor,num_factura:g.num_factura,notas:g.notas,pagada:false};
+    const cobrado=g.cobrado_banco===true||g.cobrado_banco==='true';
+    const payload={tipo:g.tipo,fecha_inicio:g.fecha_inicio,fecha_fin:g.fecha_fin,importe:g.importe,proveedor:g.proveedor,num_factura:g.num_factura,notas:g.notas,pagada:false,cobrado_banco:cobrado,fecha_cobro:cobrado?g.fecha_cobro:null};
     const{data,error}=await sb.from('gastos').insert({...payload,user_id:STATE.user.id}).select().single();
     if(error)throw error;
     STATE.gastos.unshift(data);
-    // Eliminar del histórico (queda copia en la papelera) y quitar su cargo de Banco si lo tenía
+    // Si ya estaba cargado en el banco, su apunte vuelve con la factura (no se borra ni se duplica)
+    if(cobrado)await reenlazarApunte(id,data.id,'gasto');
+    // Eliminar del histórico (queda copia en la papelera)
     const{error:delErr}=await sb.from('historico_gastos').delete().eq('id',id);
     if(delErr)throw delErr;
-    if(g.cobrado_banco===true||g.cobrado_banco==='true')await borrarApunteBancoPorOrigen(id);
     STATE.historicoGastos=STATE.historicoGastos.filter(x=>x.id!==id);
     bumpSync();renderGastos();toast('Gasto reactivado como pendiente');
   }catch(e){toast(e.message,'error');}
 }
-// ── T4: Toggle "Cobrado del banco" en histórico ──
-async function toggleCobradoBanco(id,checked){
-  const g=STATE.historicoGastos.find(x=>x.id===id);if(!g)return;
-  try{
-    const{data,error}=await sb.from('historico_gastos').update({cobrado_banco:checked,user_id:STATE.user.id}).eq('id',id).select().single();
-    if(error)throw error;
-    const i=STATE.historicoGastos.findIndex(x=>x.id===id);STATE.historicoGastos[i]=data;
-    bumpSync();
-    // Si se marca como cobrado → crear apunte en banco automáticamente
-    if(checked){
-      try{
-        await crearApunteBanco({
-          tipo:'gasto',
-          importe:g.importe,
-          fecha:g.fecha_fin||g.fecha_inicio||hoyLocal(),
-          concepto:g.tipo+(g.proveedor?' — '+g.proveedor:'')+(g.num_factura?' ('+g.num_factura+')':''),
-          notas:g.notas||'',
-          origen:'historico_gasto',
-          origen_id:id
-        });
-        toast('Marcado como cobrado — apunte creado en banco');
-      }catch(_){toast('Marcado como cobrado');}
-    } else {
-      // Si se desmarca → eliminar apunte banco si existe
-      await borrarApunteBancoPorOrigen(id);
-      toast('Desmarcado — apunte de banco eliminado');
-    }
-    renderHistorico();
-  }catch(e){toast(e.message,'error');// Revertir visualmente el checkbox en caso de error
-    setTimeout(()=>renderHistorico(),0);}
-}
+// Compatibilidad: el check del histórico usa ahora marcarCargoBanco (pide la fecha real del cargo)
+function toggleCobradoBanco(id,checked){return marcarCargoBanco('historico_gastos',id,checked);}
 function renderGantt(){
   const container=document.getElementById('ganttContainer');if(!container)return;
   // Solo gastos activos (pendientes de prorrateo). El histórico no se muestra.
@@ -2163,29 +2221,40 @@ function renderGantt(){
 }
 function renderGastos(){renderGastosStats();renderGastosFilters();if(gastosActiveTab==='pendientes')renderGastosTabla();else if(gastosActiveTab==='historico')renderHistorico();else if(gastosActiveTab==='grafico')renderGantt();}
 
-// BOTONES RÁPIDOS (configurables en Configuración > Botones rápidos; sustituyen al antiguo "Término fijo ACS")
+// BOTONES RÁPIDOS (Configuración > Botones rápidos). Cada botón encadena una o varias acciones.
 const ACCIONES_BOTON={
   factura_prorrateo:'Factura a prorratear', factura_propietario:'Factura del propietario',
   cobro_inquilinos:'Cobro a cada habitación', banco_gasto:'Gasto en Banco', banco_ingreso:'Ingreso en Banco'
 };
-// Si el usuario aún no tiene botones guardados, se ofrece el de ACS con el importe que tenía configurado
+const esBanco=a=>a==='banco_gasto'||a==='banco_ingreso';
+// Los botones antiguos tenían una sola acción en el propio botón: se convierten a la lista de acciones
+function normalizarBoton(b){
+  if(Array.isArray(b.acciones)&&b.acciones.length)return b;
+  const{accion,tipo,concepto,importe,preguntar,fecha,dia,notas}=b;
+  return{...b,acciones:[{accion:accion||'factura_prorrateo',tipo,concepto,importe,preguntar,fecha:fecha||'hoy',dia:dia||1,notas,propietario:''}]};
+}
 function botonesPorDefecto(){
-  return [{id:'acs',icono:'🌡️',etiqueta:'Término fijo ACS',accion:'factura_prorrateo',tipo:'Agua',concepto:'Término fijo ACS',importe:STATE.terminoFijoAcs||0,fecha:'hoy',dia:1,notas:'Término fijo ACS',ubicacion:'facturas',preguntar:!STATE.terminoFijoAcs,confirmar:true,unaVez:true}];
+  return [normalizarBoton({id:'acs',icono:'🌡️',etiqueta:'Término fijo ACS',accion:'factura_prorrateo',tipo:'Agua',concepto:'Término fijo ACS',importe:STATE.terminoFijoAcs||0,fecha:'hoy',dia:1,notas:'Término fijo ACS',ubicacion:'facturas',preguntar:!STATE.terminoFijoAcs,confirmar:true,unaVez:true})];
+}
+function nombrePropietario(id){if(!id)return 'Ambos / Común';if(id==='preguntar')return 'a elegir';return STATE.propietarios.find(p=>p.id===id)?.nombre||'?';}
+function resumenAccion(a){
+  return (ACCIONES_BOTON[a.accion]||a.accion)+': '+(a.concepto||'—')+' · '+(a.preguntar?'importe a elegir':'€'+fmt(a.importe))+(esBanco(a.accion)?' · '+nombrePropietario(a.propietario):'');
 }
 function renderBotonesRapidos(){
-  const lista=STATE.botones||[];
+  const lista=(STATE.botones||[]).map(normalizarBoton);
   const html=ub=>lista.filter(b=>b.ubicacion===ub||b.ubicacion==='ambos').map(b=>`<button class="btn btn-secondary" onclick="usarBoton('${b.id}')">${esc(b.icono||'⚡')} ${esc(b.etiqueta)}</button>`).join('');
   const f=document.getElementById('botonesFacturas');if(f)f.innerHTML=html('facturas');
   const d=document.getElementById('botonesDashboard');if(d){d.innerHTML=html('dashboard');d.style.display=d.innerHTML?'flex':'none';}
 }
 function renderBotonesLista(){
   const el=document.getElementById('botonesLista');if(!el)return;
-  const lista=STATE.botones||[];
+  const lista=(STATE.botones||[]).map(normalizarBoton);
   if(!lista.length){el.innerHTML='<div class="empty"><div class="empty-icon">⚡</div><div class="empty-title">Sin botones</div><p>Pulsa «+ Nuevo botón» para crear el primero</p></div>';return;}
   el.innerHTML=lista.map((b,i)=>`<div class="card" style="margin-bottom:10px;display:flex;align-items:center;gap:12px;padding:12px 14px">
     <div style="font-size:22px">${esc(b.icono||'⚡')}</div>
     <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(b.etiqueta)}</div>
-      <div class="text-sm text-muted">${ACCIONES_BOTON[b.accion]||b.accion} · ${b.preguntar?'importe a elegir':'€'+fmt(b.importe)} · ${b.ubicacion==='ambos'?'Facturas y Dashboard':b.ubicacion==='dashboard'?'Dashboard':'Facturas'}${b.ultimoUso?' · usado '+esc(b.ultimoUso):''}</div></div>
+      ${b.acciones.map((a,k)=>`<div class="text-sm text-muted">${b.acciones.length>1?(k+1)+'. ':''}${esc(resumenAccion(a))}</div>`).join('')}
+      <div class="text-sm text-muted">${b.ubicacion==='ambos'?'Facturas y Dashboard':b.ubicacion==='dashboard'?'Dashboard':'Facturas'}${b.ultimoUso?' · usado '+esc(b.ultimoUso):''}</div></div>
     <div class="flex gap-2">
       <button class="btn btn-secondary btn-sm btn-icon" title="Subir" onclick="moverBoton(${i},-1)" ${i===0?'disabled':''}>↑</button>
       <button class="btn btn-secondary btn-sm btn-icon" title="Bajar" onclick="moverBoton(${i},1)" ${i===lista.length-1?'disabled':''}>↓</button>
@@ -2193,33 +2262,62 @@ function renderBotonesLista(){
       <button class="btn btn-danger btn-sm" onclick="borrarBoton('${b.id}')">🗑</button>
     </div></div>`).join('');
 }
-function onBotonAccionChange(){
-  const a=v('btAccion');const esFactura=a.startsWith('factura');
-  document.getElementById('btTipoWrap').style.display=esFactura?'':'none';
-  document.getElementById('btConceptoLabel').textContent=esFactura?'Proveedor':'Concepto';
-  document.getElementById('btImporteLabel').textContent=a==='cobro_inquilinos'?'Importe por habitación (€)':'Importe (€)';
+
+// ── Editor de un botón: lista de acciones ──
+let _btAcciones=[];
+const accionNueva=()=>({accion:'banco_gasto',tipo:STATE.tiposSupl[0]?.nombre||'',concepto:'',importe:'',preguntar:false,fecha:'hoy',dia:1,notas:'',propietario:'preguntar'});
+function leerAccionesBoton(){
+  document.querySelectorAll('#btAcciones [data-k]').forEach(el=>{
+    const a=_btAcciones[+el.dataset.i];if(!a)return;
+    a[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;
+  });
 }
+function renderAccionesBoton(){
+  const tipos=STATE.tiposSupl.map(s=>`<option value="${esc(s.nombre)}">${esc(s.icono)} ${esc(s.nombre)}</option>`).join('');
+  const props='<option value="preguntar">Preguntar al pulsar</option><option value="">Ambos / Común</option>'+STATE.propietarios.map(p=>`<option value="${p.id}">${esc(p.nombre)}</option>`).join('');
+  const sel=(v,x)=>v===x?' selected':'';
+  document.getElementById('btAcciones').innerHTML=_btAcciones.map((a,i)=>{
+    const esF=String(a.accion).startsWith('factura');
+    return `<div class="card" style="padding:12px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong style="font-size:13px">Acción ${i+1}</strong>${_btAcciones.length>1?`<button class="btn btn-danger btn-sm btn-icon" title="Quitar acción" onclick="quitarAccionBoton(${i})">✕</button>`:''}</div>
+    <div class="form-group"><label>Qué hace</label><select data-i="${i}" data-k="accion" onchange="leerAccionesBoton();renderAccionesBoton()">
+      <option value="factura_prorrateo"${sel(a.accion,'factura_prorrateo')}>⚡ Factura pendiente de prorratear entre inquilinos</option>
+      <option value="factura_propietario"${sel(a.accion,'factura_propietario')}>🏠 Factura que paga el propietario (va al histórico)</option>
+      <option value="cobro_inquilinos"${sel(a.accion,'cobro_inquilinos')}>💸 Un cobro a cada habitación ocupada</option>
+      <option value="banco_gasto"${sel(a.accion,'banco_gasto')}>🔴 Gasto en Banco</option>
+      <option value="banco_ingreso"${sel(a.accion,'banco_ingreso')}>💚 Ingreso en Banco</option></select></div>
+    <div class="form-row">
+      ${esF?`<div class="form-group"><label>Tipo de suministro</label><select data-i="${i}" data-k="tipo">${tipos}</select></div>`:''}
+      ${esBanco(a.accion)?`<div class="form-group"><label>Propietario</label><select data-i="${i}" data-k="propietario">${props}</select></div>`:''}
+      <div class="form-group"><label>${esF?'Proveedor':'Concepto'}</label><input data-i="${i}" data-k="concepto" value="${esc(a.concepto||'')}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>${a.accion==='cobro_inquilinos'?'Importe por habitación (€)':'Importe (€)'}</label><input type="number" step="0.01" data-i="${i}" data-k="importe" value="${esc(a.importe??'')}"></div>
+      <div class="form-group"><label>Fecha</label><select data-i="${i}" data-k="fecha" onchange="leerAccionesBoton();renderAccionesBoton()"><option value="hoy"${sel(a.fecha,'hoy')}>El día que se pulsa</option><option value="dia"${sel(a.fecha,'dia')}>Un día fijo del mes</option></select></div>
+    </div>
+    ${a.fecha==='dia'?`<div class="form-group"><label>Día del mes (1-28)</label><input type="number" min="1" max="28" data-i="${i}" data-k="dia" value="${esc(a.dia||1)}"></div>`:''}
+    <div class="form-group"><label>Notas (se añade el mes)</label><input data-i="${i}" data-k="notas" value="${esc(a.notas||'')}"></div>
+    <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin:0"><input type="checkbox" data-i="${i}" data-k="preguntar" ${a.preguntar?'checked':''} style="width:auto;accent-color:var(--accent)"> Preguntar el importe cada vez</label>
+    </div>`;}).join('');
+  // Los <select> con valor guardado
+  _btAcciones.forEach((a,i)=>{
+    const t=document.querySelector(`#btAcciones [data-i="${i}"][data-k="tipo"]`);if(t&&a.tipo)t.value=a.tipo;
+    const p=document.querySelector(`#btAcciones [data-i="${i}"][data-k="propietario"]`);if(p)p.value=a.propietario??'preguntar';
+  });
+}
+function anadirAccionBoton(){leerAccionesBoton();_btAcciones.push(accionNueva());renderAccionesBoton();}
+function quitarAccionBoton(i){leerAccionesBoton();_btAcciones.splice(i,1);renderAccionesBoton();}
 function openModalBoton(id=null){
-  const sel=document.getElementById('btTipo');
-  sel.innerHTML=STATE.tiposSupl.map(s=>`<option value="${esc(s.nombre)}">${esc(s.icono)} ${esc(s.nombre)}</option>`).join('');
-  const b=id?(STATE.botones||[]).find(x=>x.id===id):null;
+  const b=id?normalizarBoton((STATE.botones||[]).find(x=>x.id===id)):null;
   document.getElementById('modalBotonTitle').textContent=b?'Editar botón':'Nuevo botón rápido';
   document.getElementById('btIcono').value=b?.icono||'⚡';
   document.getElementById('btEtiqueta').value=b?.etiqueta||'';
-  document.getElementById('btAccion').value=b?.accion||'factura_prorrateo';
-  if(b?.tipo)sel.value=b.tipo;
-  document.getElementById('btConcepto').value=b?.concepto||'';
-  document.getElementById('btImporte').value=b?.importe||'';
-  document.getElementById('btFecha').value=b?.fecha||'hoy';
-  document.getElementById('btDia').value=b?.dia||1;
-  document.getElementById('btDiaWrap').style.display=(b?.fecha==='dia')?'':'none';
-  document.getElementById('btNotas').value=b?.notas||'';
   document.getElementById('btUbicacion').value=b?.ubicacion||'facturas';
-  document.getElementById('btPreguntar').checked=!!b?.preguntar;
   document.getElementById('btConfirmar').checked=b?b.confirmar!==false:true;
   document.getElementById('btUnaVez').checked=b?b.unaVez!==false:true;
   document.getElementById('btEditId').value=id||'';
-  onBotonAccionChange();openModal('modalBoton');
+  _btAcciones=b?b.acciones.map(a=>({...a})):[accionNueva()];
+  renderAccionesBoton();openModal('modalBoton');
 }
 async function guardarBotones(lista,msg){
   const prev=STATE.botones;STATE.botones=lista;
@@ -2228,75 +2326,173 @@ async function guardarBotones(lista,msg){
   bumpSync();renderBotonesRapidos();renderBotonesLista();if(msg)toast(msg);return true;
 }
 async function saveBoton(){
+  leerAccionesBoton();
   const etiqueta=v('btEtiqueta').trim();if(!etiqueta){toast('Pon un texto al botón','error');return;}
-  const preguntar=document.getElementById('btPreguntar').checked;
-  const importe=parseFloat(v('btImporte'))||0;
-  if(!preguntar&&importe<=0){toast('Indica el importe o marca «Preguntar el importe»','error');return;}
-  const accion=v('btAccion');
-  if(accion.startsWith('factura')&&!v('btTipo')){toast('Crea primero un tipo de suministro','error');return;}
+  const acciones=_btAcciones.map(a=>({accion:a.accion,tipo:String(a.accion).startsWith('factura')?a.tipo:'',concepto:String(a.concepto||'').trim(),
+    importe:parseFloat(a.importe)||0,preguntar:!!a.preguntar,fecha:a.fecha||'hoy',dia:Math.min(28,Math.max(1,parseInt(a.dia)||1)),
+    notas:String(a.notas||'').trim(),propietario:esBanco(a.accion)?(a.propietario??'preguntar'):''}));
+  for(const [i,a] of acciones.entries()){
+    if(!a.preguntar&&a.importe<=0){toast('Acción '+(i+1)+': indica el importe o marca «Preguntar el importe»','error');return;}
+    if(a.accion.startsWith('factura')&&!a.tipo){toast('Acción '+(i+1)+': crea primero un tipo de suministro','error');return;}
+  }
   const eid=v('btEditId');
   const prev=(STATE.botones||[]).find(x=>x.id===eid);
-  const b={id:eid||('b'+Date.now()),icono:v('btIcono')||'⚡',etiqueta,accion,tipo:v('btTipo'),concepto:v('btConcepto').trim(),importe,
-    fecha:v('btFecha'),dia:Math.min(28,Math.max(1,parseInt(v('btDia'))||1)),notas:v('btNotas').trim(),ubicacion:v('btUbicacion'),
-    preguntar,confirmar:document.getElementById('btConfirmar').checked,unaVez:document.getElementById('btUnaVez').checked,ultimoUso:prev?.ultimoUso||null};
-  const lista=[...(STATE.botones||[])];
+  const b={id:eid||('b'+Date.now()),icono:v('btIcono')||'⚡',etiqueta,ubicacion:v('btUbicacion'),
+    confirmar:document.getElementById('btConfirmar').checked,unaVez:document.getElementById('btUnaVez').checked,ultimoUso:prev?.ultimoUso||null,acciones};
+  const lista=(STATE.botones||[]).map(normalizarBoton);
   const i=lista.findIndex(x=>x.id===b.id);if(i>=0)lista[i]=b;else lista.push(b);
   if(await guardarBotones(lista,eid?'Botón actualizado':'Botón creado'))closeModal('modalBoton');
 }
 async function borrarBoton(id){
   const b=(STATE.botones||[]).find(x=>x.id===id);if(!b)return;
   if(!confirm('¿Quitar el botón «'+b.etiqueta+'»? Lo que ya creó no se borra.'))return;
-  await guardarBotones(STATE.botones.filter(x=>x.id!==id),'Botón quitado');
+  await guardarBotones(STATE.botones.filter(x=>x.id!==id).map(normalizarBoton),'Botón quitado');
 }
 async function moverBoton(i,dir){
-  const lista=[...STATE.botones];const j=i+dir;if(j<0||j>=lista.length)return;
+  const lista=STATE.botones.map(normalizarBoton);const j=i+dir;if(j<0||j>=lista.length)return;
   [lista[i],lista[j]]=[lista[j],lista[i]];await guardarBotones(lista);
 }
-async function usarBoton(id){
-  const b=(STATE.botones||[]).find(x=>x.id===id);if(!b)return;
-  const hoy=new Date();const mes=mesLocal(hoy);
-  const fecha=b.fecha==='dia'?mes+'-'+String(b.dia||1).padStart(2,'0'):hoyLocal(hoy);
+
+// ── Usar un botón ──
+let _botonEnUso=null;
+function fechaAccion(a,mes){return a.fecha==='dia'?mes+'-'+String(a.dia||1).padStart(2,'0'):hoyLocal();}
+function usarBoton(id){
+  const b0=(STATE.botones||[]).find(x=>x.id===id);if(!b0)return;
+  const b=normalizarBoton(b0);const mes=mesLocal();
   if(b.unaVez&&b.ultimoUso===mes&&!confirm('El botón «'+b.etiqueta+'» ya se usó este mes ('+mes+'). ¿Usarlo otra vez?'))return;
-  let importe=Number(b.importe)||0;
-  if(b.preguntar){
-    const r=prompt('Importe para «'+b.etiqueta+'» (€):',importe?String(importe).replace('.',','):'');
-    if(r===null)return;importe=parseFloat(r.replace(',','.'))||0;
+  const pasos=b.acciones.map(a=>({...a,importe:Number(a.importe)||0,fechaFinal:fechaAccion(a,mes),propFinal:a.propietario==='preguntar'?'':(a.propietario||'')}));
+  _botonEnUso={b,mes,pasos};
+  // Hay que abrir la revisión si se pide, si algún importe se pregunta o si algún apunte necesita elegir propietario
+  const necesitaRevision=b.confirmar!==false||pasos.some(p=>p.preguntar||(esBanco(p.accion)&&p.propietario==='preguntar'));
+  if(!necesitaRevision)return ejecutarBoton();
+  document.getElementById('ubTitulo').textContent=(b.icono||'⚡')+' '+b.etiqueta;
+  const props='<option value="">Ambos / Común</option>'+STATE.propietarios.map(p=>`<option value="${p.id}">${esc(p.nombre)}</option>`).join('');
+  document.getElementById('ubAcciones').innerHTML=pasos.map((p,i)=>`<div class="card" style="padding:12px;margin-bottom:10px">
+    <div style="font-weight:700;font-size:13px;margin-bottom:8px">${pasos.length>1?(i+1)+'. ':''}${ACCIONES_BOTON[p.accion]} · ${esc(p.concepto||b.etiqueta)}</div>
+    <div class="form-row">
+      <div class="form-group"><label>${p.accion==='cobro_inquilinos'?'Importe por habitación (€)':'Importe (€)'}</label><input type="number" step="0.01" id="ubImp${i}" value="${p.importe||''}" ${p.preguntar?'style="border-color:var(--accent)"':''}></div>
+      <div class="form-group"><label>Fecha</label><input type="date" id="ubFecha${i}" value="${p.fechaFinal}"></div>
+    </div>
+    ${esBanco(p.accion)?`<div class="form-group" style="margin-bottom:0"><label>¿De quién es?</label><select id="ubProp${i}">${props}</select></div>`:''}
+  </div>`).join('');
+  pasos.forEach((p,i)=>{const s=document.getElementById('ubProp'+i);if(s)s.value=p.propFinal;});
+  openModal('modalUsarBoton');
+  setTimeout(()=>{const k=pasos.findIndex(p=>p.preguntar);if(k>=0)document.getElementById('ubImp'+k)?.focus();},50);
+}
+function ejecutarBotonDesdeModal(){
+  if(!_botonEnUso)return;
+  for(const [i,p] of _botonEnUso.pasos.entries()){
+    p.importe=parseFloat(v('ubImp'+i))||0;p.fechaFinal=v('ubFecha'+i)||p.fechaFinal;
+    if(esBanco(p.accion))p.propFinal=v('ubProp'+i);
+    if(p.importe<=0){toast('Acción '+(i+1)+': el importe debe ser mayor que 0','error');return;}
   }
-  if(importe<=0){toast('El importe debe ser mayor que 0','error');return;}
-  const concepto=b.concepto||b.etiqueta;
-  const notas=(b.notas||b.etiqueta)+' '+mes;
-  let habs=[];
-  if(b.accion==='cobro_inquilinos'){
-    habs=habsPisoActual().filter(h=>STATE.inquilinos.some(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso')));
-    if(!habs.length){toast('No hay habitaciones ocupadas en el inmueble activo','error');return;}
-  }
-  const resumen=b.accion==='cobro_inquilinos'?habs.length+' cobro(s) de €'+fmt(importe)+' ('+concepto+', '+mes+')'
-    :ACCIONES_BOTON[b.accion]+': «'+concepto+'» por €'+fmt(importe)+' con fecha '+fmtD(fecha);
-  if(b.confirmar!==false&&!confirm('Se va a crear:\n'+resumen+'\n\n¿Continuar?'))return;
+  closeModal('modalUsarBoton');ejecutarBoton();
+}
+async function ejecutarBoton(){
+  const{b,mes,pasos}=_botonEnUso||{};if(!b)return;_botonEnUso=null;
+  const hechos=[];
   try{
-    if(b.accion==='factura_prorrateo'){
-      const row=await dbSave('gastos',{tipo:b.tipo,fecha_inicio:fecha,fecha_fin:fecha,importe,proveedor:concepto,num_factura:null,pagada:false,notas});
-      STATE.gastos.unshift(row);
-    }else if(b.accion==='factura_propietario'){
-      await archivarGasto({tipo:b.tipo,fecha_inicio:fecha,fecha_fin:fecha,importe,proveedor:concepto,num_factura:null,notas},'No se prorratea');
-    }else if(b.accion==='cobro_inquilinos'){
-      const rows=[];
-      for(const h of habs){
-        const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));
-        if(STATE.cobros.some(c=>c.inquilino_id===inq.id&&c.habitacion_id===h.id&&c.mes===mes&&c.concepto===concepto))continue;
-        rows.push({user_id:STATE.user.id,inquilino_id:inq.id,habitacion_id:h.id,concepto,mes,importe,metodo:'Transferencia',estado:'pendiente',fecha,notas});
+    for(const p of pasos){
+      if(p.importe<=0)throw new Error('importe no válido en «'+(p.concepto||b.etiqueta)+'»');
+      const concepto=p.concepto||b.etiqueta, notas=(p.notas||b.etiqueta)+' '+mes, fecha=p.fechaFinal;
+      if(p.accion==='factura_prorrateo'){
+        const row=await dbSave('gastos',{tipo:p.tipo,fecha_inicio:fecha,fecha_fin:fecha,importe:p.importe,proveedor:concepto,num_factura:null,pagada:false,notas});
+        STATE.gastos.unshift(row);
+      }else if(p.accion==='factura_propietario'){
+        await archivarGasto({tipo:p.tipo,fecha_inicio:fecha,fecha_fin:fecha,importe:p.importe,proveedor:concepto,num_factura:null,notas},'No se prorratea');
+      }else if(p.accion==='cobro_inquilinos'){
+        const habs=habsPisoActual().filter(h=>STATE.inquilinos.some(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso')));
+        const rows=[];
+        for(const h of habs){
+          const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));
+          if(STATE.cobros.some(c=>c.inquilino_id===inq.id&&c.habitacion_id===h.id&&c.mes===mes&&c.concepto===concepto))continue;
+          rows.push({user_id:STATE.user.id,inquilino_id:inq.id,habitacion_id:h.id,concepto,mes,importe:p.importe,metodo:'Transferencia',estado:'pendiente',fecha,notas});
+        }
+        if(rows.length){const{data,error}=await sb.from('cobros').insert(rows).select();if(error)throw error;STATE.cobros.unshift(...data);}
+        hechos.push(rows.length+' cobro(s) «'+concepto+'»');continue;
+      }else{
+        await crearApunteBanco({tipo:p.accion==='banco_ingreso'?'ingreso':'gasto',importe:p.importe,fecha,concepto,notas,origen:'boton',origen_id:null,propietario_id:p.propFinal||null});
       }
-      if(!rows.length){toast('Ya existen esos cobros para '+mes,'error');return;}
-      const{data,error}=await sb.from('cobros').insert(rows).select();if(error)throw error;
-      STATE.cobros.unshift(...data);
-    }else{
-      await crearApunteBanco({tipo:b.accion==='banco_ingreso'?'ingreso':'gasto',importe,fecha,concepto,notas,origen:'boton',origen_id:null});
+      hechos.push(ACCIONES_BOTON[p.accion]+' «'+concepto+'» €'+fmt(p.importe));
     }
-    bumpSync();toast('Hecho: '+resumen);
-    const lista=STATE.botones.map(x=>x.id===b.id?{...x,ultimoUso:mes}:x);
-    await guardarBotones(lista);
-    const active=document.querySelector('.page.active');if(active){const r=PAGE_RENDERS[active.id.replace('page-','')];if(r)r();}
-  }catch(e){toast(e.message,'error');}
+    bumpSync();toast('Hecho: '+hechos.join(' · '));
+    await guardarBotones(STATE.botones.map(normalizarBoton).map(x=>x.id===b.id?{...x,ultimoUso:mes}:x));
+  }catch(e){
+    toast((hechos.length?'Se hizo: '+hechos.join(' · ')+'. ':'')+'Se paró por un error: '+e.message,'error');
+  }
+  const active=document.querySelector('.page.active');if(active){const r=PAGE_RENDERS[active.id.replace('page-','')];if(r)r();}
+}
+
+// COPIA DE SEGURIDAD COMPLETA (zip con backup.json + documentos)
+function renderBackupEstado(){
+  const el=document.getElementById('backupEstado');if(!el)return;
+  let ult='';try{ult=localStorage.getItem('ultimaCopia_'+STATE.user?.id)||'';}catch(_){}
+  el.textContent=ult?'Última copia descargada en este dispositivo: '+new Date(ult).toLocaleString('es'):'Aún no has descargado ninguna copia en este dispositivo.';
+}
+function cargarScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('No se pudo cargar '+src));document.head.appendChild(s);});}
+// Lista recursiva de los archivos del usuario en el almacenamiento (incluye los desvinculados)
+async function listarArchivos(prefijo){
+  const out=[];
+  for(let offset=0;;offset+=1000){
+    const{data,error}=await sb.storage.from('contratos').list(prefijo,{limit:1000,offset,sortBy:{column:'name',order:'asc'}});
+    if(error)throw error;
+    for(const it of data){
+      const ruta=prefijo+'/'+it.name;
+      if(it.id===null)out.push(...await listarArchivos(ruta)); // carpeta
+      else out.push({path:ruta,size:it.metadata?.size||null});
+    }
+    if(data.length<1000)return out;
+  }
+}
+async function descargarCopiaSeguridad(){
+  const btn=document.getElementById('btnBackup');const estado=document.getElementById('backupEstado');
+  const paso=t=>{estado.textContent=t;};
+  btn.disabled=true;
+  try{
+    if(!window.JSZip){paso('Preparando…');await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');}
+    paso('Leyendo tablas…');
+    const tablas={};
+    for(const t of Object.keys(TABLAS)){tablas[t]=await cargarTabla(t);paso('Leyendo tablas… '+t+' ('+tablas[t].length+')');}
+    const{data:prefs,error:pe}=await sb.from('user_prefs').select('*').eq('user_id',STATE.user.id);
+    if(pe)throw pe;tablas.user_prefs=prefs||[];
+    paso('Buscando documentos…');
+    const archivos=await listarArchivos(STATE.user.id);
+    const zip=new JSZip();const fallidos=[];
+    for(const [i,a] of archivos.entries()){
+      paso('Descargando documentos… '+(i+1)+' de '+archivos.length);
+      const{data,error}=await sb.storage.from('contratos').download(a.path);
+      if(error){fallidos.push(a.path);continue;}
+      zip.file('archivos/'+a.path,data);
+    }
+    const creado=new Date().toISOString();
+    const resumen=Object.fromEntries(Object.entries(tablas).map(([k,v])=>[k,v.length]));
+    zip.file('backup.json',JSON.stringify({
+      formato:'gestion-pisos-backup',version:1,creado,
+      proyecto_supabase:SUPABASE_URL,usuario:{id:STATE.user.id,email:STATE.user.email},
+      bucket:'contratos',resumen,archivos:archivos.map(a=>({...a,incluido:!fallidos.includes(a.path)})),tablas
+    },null,1));
+    zip.file('LEEME.txt',[
+      'Copia de seguridad de Gestión de Pisos',
+      'Creada: '+new Date(creado).toLocaleString('es'),
+      'Usuario: '+(STATE.user.email||STATE.user.id),'',
+      'Contenido:',
+      ...Object.entries(resumen).map(([k,n])=>'  - '+k+': '+n+' fila(s)'),
+      '  - archivos/: '+(archivos.length-fallidos.length)+' documento(s)'+(fallidos.length?' ('+fallidos.length+' no se pudieron descargar)':''),'',
+      'Cómo restaurar:',
+      '  backup.json guarda cada fila con su identificador original, así que se puede volver a cargar',
+      '  en Supabase sin duplicar ni romper relaciones (insertar o actualizar por id, tabla a tabla).',
+      '  Los documentos de archivos/ van al almacenamiento "contratos" en la misma ruta.',
+      '  Pídeselo a Claude indicando dónde está este .zip.'
+    ].join('\r\n'));
+    paso('Comprimiendo…');
+    const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='copia-gestion-pisos-'+hoyLocal()+'.zip';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    try{localStorage.setItem('ultimaCopia_'+STATE.user.id,creado);}catch(_){}
+    renderBackupEstado();
+    toast('Copia descargada: '+Object.values(resumen).reduce((s,n)=>s+n,0)+' filas y '+(archivos.length-fallidos.length)+' documentos'+(fallidos.length?' — '+fallidos.length+' documento(s) no se pudieron incluir':''),fallidos.length?'error':'success');
+  }catch(e){paso('');toast('No se pudo crear la copia: '+e.message,'error');}
+  finally{btn.disabled=false;}
 }
 
 // PESTAÑAS VISIBLES (Dashboard y Configurar siempre se ven)
@@ -2347,10 +2543,12 @@ async function crearCobrosProrateados(){
   const cobroRows=elegibles.map((h,k)=>{const inq=STATE.inquilinos.find(i=>i.habitacion_id===h.id&&(i.estado==='activo'||i.estado==='moroso'));const detalle=pendientes.map((g,j)=>`${getSuml(g.tipo).icono}${g.tipo} ${fmtD(g.fecha_inicio)}→${fmtD(g.fecha_fin)} €${fmt(partes[j][k])}`).join(' | ');const importe=Math.round(partes.reduce((s,p)=>s+p[k],0)*100)/100;return{user_id:STATE.user.id,inquilino_id:inq.id,habitacion_id:h.id,concepto:'Suministros',mes,importe,metodo:'Transferencia',estado:'pendiente',fecha,notas:'Prorrateo: '+detalle};});
   const resumen=cobroRows.map(r=>(STATE.habitaciones.find(h=>h.id===r.habitacion_id)?.nombre||'?')+': €'+fmt(r.importe)).join('\n');
   if(!confirm('Se van a generar estos cobros de suministros:\n\n'+resumen+'\n\n¿Continuar?'))return;
-  const histRows=pendientes.map(g=>({user_id:STATE.user.id,gasto_id_origen:g.id,tipo:g.tipo,fecha_inicio:g.fecha_inicio,fecha_fin:g.fecha_fin,importe:g.importe,proveedor:g.proveedor,num_factura:g.num_factura,notas:g.notas,motivo:'Prorrateada'}));
+  const histRows=pendientes.map(g=>filaHistorico(g,'Prorrateada'));
   try{
     const{data:cbData,error:cbErr}=await sb.from('cobros').insert(cobroRows).select();if(cbErr)throw cbErr;
     const{data:hData,error:hErr}=await sb.from('historico_gastos').insert(histRows).select();if(hErr)throw hErr;
+    // Las facturas ya marcadas como cargadas en el banco conservan su apunte: se vincula al histórico, sin crear otro
+    for(const h of hData||[]){const g=pendientes.find(x=>x.id===h.gasto_id_origen);if(g?.cobrado_banco)await reenlazarApunte(g.id,h.id,'historico_gasto');}
     const ids=pendientes.map(g=>g.id);const{error:upErr}=await sb.from('gastos').update({pagada:true}).in('id',ids);if(upErr)throw upErr;
     STATE.cobros.unshift(...(cbData||[]));STATE.historicoGastos.unshift(...(hData||[]));
     // Quitar del array local los ya prorateados (pasan al histórico)
